@@ -1,4 +1,5 @@
 ---
+title: "maimai DX Chart Analysis, Chart Affinity & Practice Picks"
 description: Analyze maimai DX charts on a nine-axis structure, see your chart affinity radar, and get daily practice picks and rating targets based on your relatively weaker skills.
 ---
 

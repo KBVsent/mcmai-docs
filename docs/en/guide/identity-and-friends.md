@@ -1,4 +1,5 @@
 ---
+title: "Usernames & Friends: Look Up Friends' maimai DX Scores"
 description: Learn how McMai usernames and friend slots let you look up friends' maimai DX scores on QQ, where mentions are unavailable, and compare results with pk50 score PK.
 ---
 

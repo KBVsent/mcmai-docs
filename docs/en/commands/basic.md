@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Basic Commands: Help, Fortune, Random Song, Server Status"
 description: Basic McMai commands for maimai DX, including help, today's fortune, random songs, language switching, server status, and checking which commands your account cannot use.
 ---
 
 # Basic Functions
+
+McMai's basic commands show the help menu, your daily maimai fortune with a recommended chart, a random song filtered by type, difficulty color, and level, the bot's display language, maimai server status, and which commands your account's data doesn't support.
 
 ## Help
 

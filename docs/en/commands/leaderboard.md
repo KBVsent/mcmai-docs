@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Song Rankings & Rating Leaderboard"
 description: Check maimai DX global and group song rankings, total leaderboards, and rating rankings, and learn how to join, leave, and manage a group leaderboard with McMai.
 ---
 
 # Leaderboard
+
+McMai's leaderboards rank players on a maimai DX song across all platforms or within your group by achievement or DX score, rank players by the total of all their scores, and show global and group rating rankings. Group members can join or leave the group leaderboard, and group owners and admins can manage its members.
 
 ## Global Song Ranking
 

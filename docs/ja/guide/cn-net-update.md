@@ -1,5 +1,5 @@
 ---
-title: 中国版 NET 更新ガイド
+title: "中国版 maimai DX NET 更新ガイド（WeChat 認証）"
 description: WeChat 認証による McMai 中国版 NET のスコア更新手順。iOS、Android、Windows、macOS のプロキシ設定、認証リンクの保存、トラブル対処を掲載。
 ---
 

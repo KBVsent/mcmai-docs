@@ -1,5 +1,5 @@
 ---
-title: 書籤更新教學
+title: "maimai DX NET 書籤更新教學（日本區 / 國際區）"
 description: McMai 日本區與國際區書籤更新流程，包含電腦 Chrome、iPhone Safari、Android Chrome 的安裝與使用圖解。
 ---
 

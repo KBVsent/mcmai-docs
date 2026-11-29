@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Level Constant Tables & Rating Improvement"
 description: Generate maimai DX level constant, dan-i, and completion tables with McMai, and find the charts that raise your rating most, including new-version mode and rating targets.
 ---
 
 # Level Tables
+
+McMai generates maimai DX level constant tables, dan-i course tables, and level or plate completion tables, and `/risescore` finds the charts that raise your rating most, with a new-version mode and personalized rating targets.
 
 ## Level Constant Table
 

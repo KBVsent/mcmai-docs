@@ -8,9 +8,9 @@ lastUpdated: false
 # McMai Privacy Policy
 
 **Effective date: August 20, 2026**  
-**Last updated: August 20, 2026**
+**Last updated: November 29, 2026**
 
-This Privacy Policy explains how Chips Team ("Chips Team," "we," "us," or "our"), an independent project operator located in Mainland China, collects, uses, stores, protects, and deletes personal information in connection with McMai (the "Service").
+This Privacy Policy explains how KBVsent ("KBVsent," "we," "us," or "our"), an independent project operator located in Mainland China, collects, uses, stores, protects, and deletes personal information in connection with McMai (the "Service").
 
 The Service is available through `mcmai.moev.cc`, `id.moev.cc`, and supported social networking and messaging platforms linked from the McMai website.
 
@@ -18,13 +18,13 @@ McMai is a free, non-commercial, unofficial fan-made tool. It is not affiliated 
 
 ## 1. Contact
 
-- **Operator:** Chips Team
+- **Operator:** KBVsent
 - **Location:** Mainland China
 - **Privacy, support, and data-rights contact:** [support@moev.cc](mailto:support@moev.cc)
 
 ## 2. Scope
 
-This Policy applies to personal information processed by Chips Team when you use McMai. Third-party platforms and services, including social networking platforms and game network services, process information under their own privacy policies and terms.
+This Policy applies to personal information processed by KBVsent when you use McMai. Third-party platforms and services, including social networking platforms and game network services, process information under their own privacy policies and terms.
 
 ## 3. Information We Process
 
@@ -92,7 +92,7 @@ If you do not agree, do not initiate account binding or submit credentials.
 
 ## 7. Storage Locations and Service Providers
 
-McMai's application servers and primary data storage are located in Mainland China and are operated on infrastructure controlled by Chips Team.
+McMai's application servers and primary data storage are located in Mainland China and are operated on infrastructure controlled by KBVsent.
 
 We use Cloudflare services, including DNS, CDN, R2, Workers, and Analytics, to provide network routing, static content delivery, availability, and security. Cloudflare may process necessary technical and network information, such as IP addresses, hostnames, request paths, routing information, and analytics data. McMai is configured so that application cookies, Authorization headers, account credentials, submitted images, and API request bodies are not made available to or stored by Cloudflare through these services.
 

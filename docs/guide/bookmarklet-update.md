@@ -1,5 +1,5 @@
 ---
-title: 书签更新教程
+title: "maimai DX NET 书签更新教程（日服 / 国际服）"
 description: McMai 日本服与国际服书签更新流程，包含电脑 Chrome、iPhone Safari、Android Chrome 的安装和使用图解。
 ---
 

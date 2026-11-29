@@ -1,8 +1,11 @@
 ---
+title: "maimai 单曲成绩、分数线与 Rating 变化查询"
 description: 查询 maimai 单曲个人成绩、分数线容错、谱面统计、最近游玩与 Rating 变化，并通过成绩图识分反推 BREAK 构成与逐 Note 失分明细。
 ---
 
 # 成绩查询
+
+McMai 的成绩查询可以查看 maimai DX 单曲的个人游玩数据，查询各难度的 Note 扣分值与各评级的 TAP 失误容错，发送成绩图反推 BREAK 构成与逐 Note 失分明细，并查看谱面的 AP 率与 FC 率统计、最近游玩记录和 Rating 变化曲线。
 
 ## 曲目个人游玩数据
 

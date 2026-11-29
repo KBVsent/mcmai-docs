@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Song Scores, Score Tolerance & Rating History"
 description: Look up personal maimai DX song records, score tolerance, chart statistics, recent plays, and rating history, or analyze a result screenshot to break down BREAK judgments and lost points.
 ---
 
 # Score Queries
+
+McMai's score commands show your personal data for a maimai DX song, the per-note deductions and TAP miss tolerance for each grade, a BREAK breakdown and per-note point loss worked out from a result screenshot, chart statistics such as AP and FC rates, your recent plays, and your rating history.
 
 ## Personal Song Data
 

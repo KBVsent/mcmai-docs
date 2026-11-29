@@ -1,22 +1,28 @@
-import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type HeadConfig, type Plugin } from 'vitepress'
 import { defineTeekConfig } from "vitepress-theme-teek/config";
+import { tutorialText } from './tutorial-text'
 import { docsIndexFile, publicPath, siteOrigin } from './site-url'
 import { COPY, PLATFORMS, SHOT_CAPTION, findShot, type ShotKey } from './theme/showcase-copy'
-import { LANG_KEY, UPDATES_API, localizePayload, pickText, typeLabelOf, type Payload } from './theme/updates-data'
+import { LANG_KEY, UPDATES_API, latestReleaseDate, localizePayload, pickText, typeLabelOf, type Payload } from './theme/updates-data'
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 let sitemapUrls: string[] = []
 const pageTitles = new Map<string, string>()
+const updatePageDates = new Map<string, string | undefined>()
 
 const seoLocales = [
   {
     prefix: 'zh-TW/',
-    indexLabels: ['McMai 文件索引', '教學', '指令參考', '其他頁面'],
+    localeKey: 'zh-TW',
+    indexLabels: ['McMai 文件索引', '教學', '指令參考', '其他頁面', '其他語言'],
     hreflang: 'zh-TW',
+    ogLocale: 'zh_TW',
+    homeLabel: '首頁',
     updateLabels: { recent: '最近更新', changelog: '更新日誌', all: '查看全部更新紀錄' },
     resultLabel: (command: string) => `\`${command}\` 的結果圖包含：`,
     fallbackDescription: (title: string) =>
@@ -24,8 +30,11 @@ const seoLocales = [
   },
   {
     prefix: 'en/',
-    indexLabels: ['McMai documentation index', 'Guides', 'Command reference', 'Other pages'],
+    localeKey: 'en',
+    indexLabels: ['McMai documentation index', 'Guides', 'Command reference', 'Other pages', 'Other languages'],
     hreflang: 'en-US',
+    ogLocale: 'en_US',
+    homeLabel: 'Home',
     updateLabels: { recent: 'Recent updates', changelog: 'Changelog', all: 'See all updates' },
     resultLabel: (command: string) => `The \`${command}\` result image shows:`,
     fallbackDescription: (title: string) =>
@@ -33,8 +42,11 @@ const seoLocales = [
   },
   {
     prefix: 'ja/',
-    indexLabels: ['McMai ドキュメント一覧', 'ガイド', 'コマンドリファレンス', 'その他のページ'],
+    localeKey: 'ja',
+    indexLabels: ['McMai ドキュメント一覧', 'ガイド', 'コマンドリファレンス', 'その他のページ', '他の言語'],
     hreflang: 'ja-JP',
+    ogLocale: 'ja_JP',
+    homeLabel: 'ホーム',
     updateLabels: { recent: '最近の更新', changelog: '更新履歴', all: 'すべての更新履歴を見る' },
     resultLabel: (command: string) => `\`${command}\` の結果画像の内容：`,
     fallbackDescription: (title: string) =>
@@ -42,8 +54,11 @@ const seoLocales = [
   },
   {
     prefix: '',
-    indexLabels: ['McMai 文档索引', '教程', '指令参考', '其他页面'],
+    localeKey: 'root',
+    indexLabels: ['McMai 文档索引', '教程', '指令参考', '其他页面', '其他语言'],
     hreflang: 'zh-CN',
+    ogLocale: 'zh_CN',
+    homeLabel: '首页',
     updateLabels: { recent: '最近更新', changelog: '更新日志', all: '查看全部更新记录' },
     resultLabel: (command: string) => `\`${command}\` 的结果图包含：`,
     fallbackDescription: (title: string) =>
@@ -54,6 +69,10 @@ const seoLocales = [
 function contentPath(relativePath: string) {
   const locale = seoLocales.find(({ prefix }) => prefix && relativePath.startsWith(prefix))
   return locale ? relativePath.slice(locale.prefix.length) : relativePath
+}
+
+function availableLocales(relativePath: string) {
+  return seoLocales.filter(({ prefix }) => existsSync(resolve(docsRoot, localizedSourcePath(prefix, relativePath))))
 }
 
 function localizedSourcePath(prefix: string, relativePath: string) {
@@ -126,7 +145,8 @@ function showcaseFigureMarkdown(markdown: string, locale: (typeof seoLocales)[nu
 
 async function llmMarkdown(page: string, source: string) {
   const locale = seoLocales.find(({ prefix }) => !prefix || page.startsWith(prefix))!
-  const markdown = showcaseFigureMarkdown(await readFile(source, 'utf8'), locale)
+  const raw = await readFile(source, 'utf8')
+  const markdown = showcaseFigureMarkdown(tutorialText(raw, page, 'markdown'), locale)
   const home = seoLocales.find(({ prefix }) => page === `${prefix}index.md`)
   if (home) return homeMarkdown(markdown, home)
   const updates = seoLocales.find(({ prefix }) => page === `${prefix}updates.md`)
@@ -194,44 +214,135 @@ function releasesMarkdown(payload: Payload, locale: (typeof seoLocales)[number],
   }).join('\n\n')
 }
 
+type SeoLocale = (typeof seoLocales)[number]
+
+/** 运营者（页脚署名同一人），各页结构化数据的 publisher / author 都指向它 */
+const publisherNode = {
+  '@type': 'Person',
+  '@id': `${siteOrigin}/#publisher`,
+  name: 'KBVsent',
+  url: 'https://github.com/KBVsent',
+}
+
+/** 站点本身；每页都带一份，页面里的 isPartOf 才能在同一份 JSON-LD 里解析到 */
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  url: `${siteOrigin}/`,
+  name: 'McMai',
+  inLanguage: seoLocales.map(({ hreflang }) => hreflang),
+  publisher: { '@id': `${siteOrigin}/#publisher` },
+}
+
+// 防止文案里出现 </script> 之类提前结束标签
+const jsonLd = (graph: object[]) =>
+  JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+
 /** 首页的结构化数据：站点本身，加上 McMai 的功能列表（和演示里的场景一致） */
-function homeJsonLd(locale: (typeof seoLocales)[number], url: string, description: string) {
+function homeJsonLd(locale: SeoLocale, url: string, description: string) {
   const copy = COPY[locale.hreflang]
   const colon = locale.hreflang === 'en-US' ? ': ' : '：'
-  const data = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${siteOrigin}/#website`,
-        url: `${siteOrigin}/`,
-        name: 'McMai',
-        inLanguage: seoLocales.map(({ hreflang }) => hreflang),
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'McMai',
-        url,
-        description,
-        inLanguage: locale.hreflang,
-        applicationCategory: 'UtilitiesApplication',
-        image: `${siteOrigin}/logo.png`,
-        featureList: [
-          ...copy.scenes.map(({ title, desc }) => `${title}${colon}${desc}`),
-          `${copy.regionTitle}${colon}${copy.regionDesc}`,
-        ],
-        screenshot: copy.scenes.flatMap((scene) => [scene, scene.then]).flatMap((step) =>
-          step ? [{ '@type': 'ImageObject', url: `${siteOrigin}${step.image.full}`, caption: step.image.alt }] : []),
-        isPartOf: { '@id': `${siteOrigin}/#website` },
-      },
-    ],
+  return jsonLd([
+    publisherNode,
+    websiteNode,
+    {
+      '@type': 'SoftwareApplication',
+      name: 'McMai',
+      url,
+      description,
+      inLanguage: locale.hreflang,
+      applicationCategory: 'UtilitiesApplication',
+      image: `${siteOrigin}/logo.png`,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      featureList: [
+        ...copy.scenes.map(({ title, desc }) => `${title}${colon}${desc}`),
+        `${copy.regionTitle}${colon}${copy.regionDesc}`,
+      ],
+      screenshot: copy.scenes.flatMap((scene) => [scene, scene.then]).flatMap((step) =>
+        step ? [{ '@type': 'ImageObject', url: `${siteOrigin}${step.image.full}`, caption: step.image.alt }] : []),
+      author: { '@id': `${siteOrigin}/#publisher` },
+      publisher: { '@id': `${siteOrigin}/#publisher` },
+      isPartOf: { '@id': `${siteOrigin}/#website` },
+    },
+  ])
+}
+
+/** 普通文档页：面包屑（首页 → 本页），教程与指令页另加 TechArticle */
+function pageJsonLd(
+  locale: SeoLocale,
+  page: { relativePath: string; title: string; lastUpdated?: number },
+  url: string,
+  description: string,
+  image: string,
+) {
+  const path = contentPath(page.relativePath)
+  const graph: object[] = [
+    publisherNode,
+    websiteNode,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: locale.homeLabel, item: `${siteOrigin}${publicPath(`${locale.prefix}index.md`)}` },
+        { '@type': 'ListItem', position: 2, name: page.title },
+      ],
+    },
+  ]
+  if (path.startsWith('guide/') || path.startsWith('commands/')) {
+    graph.push({
+      '@type': 'TechArticle',
+      headline: page.title,
+      description,
+      url,
+      image,
+      inLanguage: locale.hreflang,
+      ...(page.lastUpdated ? { dateModified: new Date(page.lastUpdated).toISOString() } : {}),
+      author: { '@id': `${siteOrigin}/#publisher` },
+      publisher: { '@id': `${siteOrigin}/#publisher` },
+      isPartOf: { '@id': `${siteOrigin}/#website` },
+    })
   }
-  // 防止文案里出现 </script> 之类提前结束标签
-  return JSON.stringify(data).replace(/</g, '\\u003c')
+  return jsonLd(graph)
+}
+
+/** 分享卡片使用 1200×630 JPG，以成品文件的摘要更新分享 URL。 */
+function shareImageUrl(name: string) {
+  const path = `/images/og/${name}.jpg`
+  const version = createHash('sha256')
+    .update(readFileSync(resolve(docsRoot, `public${path}`)))
+    .digest('hex')
+    .slice(0, 8)
+  return `${siteOrigin}${path}?v=${version}`
+}
+
+const defaultShareImageUrl = shareImageUrl('default')
+
+function pageShareImage(locale: SeoLocale, relativePath: string) {
+  const shot = /<ShowcaseFigure shot="(\w+)"/.exec(readFileSync(resolve(docsRoot, relativePath), 'utf8'))?.[1] as ShotKey | undefined
+  if (!shot || !existsSync(resolve(docsRoot, `public/images/og/${shot}.jpg`))) {
+    return {
+      url: defaultShareImageUrl,
+      width: 1200,
+      height: 630,
+      alt: 'McMai',
+    }
+  }
+  return {
+    url: shareImageUrl(shot),
+    width: 1200,
+    height: 630,
+    alt: findShot(locale.hreflang, shot).alt,
+  }
 }
 
 // Teek 主题配置（文档模式：禁用博客风格首页，使用 VitePress 原生首页）
 const teekConfig = defineTeekConfig({
+  markdown: {
+    config(md) {
+      md.core.ruler.before('block', 'mcmai-tutorial-text', (state) => {
+        state.src = tutorialText(state.src, state.env.relativePath, 'html')
+      })
+    },
+  },
   teekHome: false,
   toComment: {
     enabled: false,
@@ -251,6 +362,8 @@ export default defineConfig({
   title: "McMai",
   description: "McMai 为该隐 Bot 提供 maimai DX 查分、B50 分析与进度追踪等辅助功能",
   extends: teekConfig,
+  // 普通文档使用 Git 提交时间，更新记录页使用日志快照中的最新发布日期。
+  lastUpdated: true,
   sitemap: {
     hostname: siteOrigin,
     xmlns: {
@@ -261,28 +374,48 @@ export default defineConfig({
     },
     transformItems: (items) => {
       sitemapUrls = items.map(({ url }) => new URL(url, siteOrigin).href)
-      return items.map(({ url, lastmod }) => ({ url, lastmod }))
+      return items.map(({ url, lastmod }) => {
+        const path = new URL(url, siteOrigin).pathname
+        return { url, lastmod: updatePageDates.has(path) ? updatePageDates.get(path) : lastmod }
+      })
     },
   },
-  async buildEnd({ outDir, srcDir, pages }) {
+  async buildEnd({ outDir, srcDir, pages, site }) {
     await Promise.all(pages.map(async (page) => {
       const destination = resolve(outDir, page)
       await mkdir(dirname(destination), { recursive: true })
       await writeFile(destination, await llmMarkdown(page, resolve(srcDir, page)))
     }))
-    for (const { prefix, indexLabels } of seoLocales) {
-      const [heading, guides, commands, other] = indexLabels
+    for (const locale of seoLocales) {
+      const { prefix, indexLabels, localeKey } = locale
+      const [heading, guides, commands, other, otherLanguages] = indexLabels
+      const localeConfig = site.locales[localeKey]
+      // 条目顺序和侧边栏一致（快速开始在前）；侧边栏以外的页面：首页、更新记录，其余按文件名
+      const sidebarOrder = new Map<string, number>()
+      for (const groups of Object.values(localeConfig.themeConfig?.sidebar ?? {}) as { items?: { link: string }[] }[][]) {
+        for (const { link } of groups.flatMap((group) => group.items ?? [])) {
+          sidebarOrder.set(`${link.replace(/^\//, '')}.md`, sidebarOrder.size)
+        }
+      }
+      const rank = (page: string) => {
+        const pinned = ['index.md', 'updates.md'].indexOf(contentPath(page))
+        return sidebarOrder.get(page) ?? 1000 + (pinned === -1 ? 2 : pinned)
+      }
       const sections = new Map<string, string[]>([[guides, []], [commands, []], [other, []]])
-      for (const page of [...pages].sort()) {
+      for (const page of [...pages].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))) {
         const path = contentPath(page)
         if (page !== prefix + path) continue
         const section = path.startsWith('guide/') ? guides : path.startsWith('commands/') ? commands : other
         sections.get(section)!.push(`- [${pageTitles.get(page) ?? path}](${new URL(page, siteOrigin).href})`)
       }
-      const blocks = [`# ${heading}`]
+      const blocks = [`# ${heading}`, `> ${localeConfig.description}`]
       for (const [label, links] of sections) {
         if (links.length) blocks.push(`## ${label}\n\n${links.join('\n')}`)
       }
+      const languages = seoLocales
+        .filter((other) => other !== locale)
+        .map((other) => `- [${site.locales[other.localeKey].label}](${siteOrigin}/${other.prefix}${docsIndexFile})`)
+      blocks.push(`## ${otherLanguages}\n\n${languages.join('\n')}`)
       await writeFile(resolve(outDir, prefix, docsIndexFile), blocks.join('\n\n') + '\n')
     }
     await writeFile(resolve(outDir, 'sitemap.txt'), `${sitemapUrls.join('\n')}\n`, 'utf8')
@@ -294,10 +427,18 @@ export default defineConfig({
       prefix ? pageData.relativePath.startsWith(prefix) : true,
     )!
 
+    const translations = availableLocales(pageData.relativePath)
+    if (translations.length < seoLocales.length) {
+      pageData.frontmatter.availableLocaleKeys = translations.map(({ localeKey }) => localeKey)
+    }
+
     // 更新记录页：带上构建时的快照，静态 HTML 里就有更新日志（useUpdates 读取，挂载后换成最新数据）
     if (pageData.relativePath === `${locale.prefix}updates.md`) {
       const updates = await loadUpdatesSnapshot()
       if (updates) pageData.frontmatter.updatesSnapshot = localizePayload(updates, locale.hreflang)
+      updatePageDates.set(publicPath(pageData.relativePath), latestReleaseDate(updates?.changelog ?? []))
+      // UpdateLog 根据当前显示的日志渲染日期，客户端刷新后也会同步。
+      delete pageData.lastUpdated
     }
 
     if (pageData.frontmatter.description) return
@@ -310,43 +451,57 @@ export default defineConfig({
     if (pageData.isNotFound || !pageData.relativePath.endsWith('.md')) return
     pageTitles.set(pageData.relativePath, pageData.title)
 
+    const locale = seoLocales.find(({ prefix }) => !prefix || pageData.relativePath.startsWith(prefix))!
+    const isHome = pageData.relativePath === `${locale.prefix}index.md`
     const canonicalUrl = `${siteOrigin}${publicPath(pageData.relativePath)}`
+    const image = pageShareImage(locale, pageData.relativePath)
     const head: HeadConfig[] = [
       ['link', { rel: 'canonical', href: canonicalUrl }],
-      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:type', content: isHome ? 'website' : 'article' }],
       ['meta', { property: 'og:site_name', content: 'McMai' }],
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:url', content: canonicalUrl }],
-      ['meta', { property: 'og:image', content: `${siteOrigin}/logo.png` }],
+      ['meta', { property: 'og:locale', content: locale.ogLocale }],
+      ['meta', { property: 'og:image', content: image.url }],
+      ['meta', { property: 'og:image:width', content: String(image.width) }],
+      ['meta', { property: 'og:image:height', content: String(image.height) }],
+      ['meta', { property: 'og:image:alt', content: image.alt }],
+      // Discord 等按 twitter:card 决定大图还是小图
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ]
     const alternates: HeadConfig[] = []
 
-    for (const locale of seoLocales) {
-      const sourcePath = localizedSourcePath(locale.prefix, pageData.relativePath)
-      if (!existsSync(resolve(docsRoot, sourcePath))) continue
+    for (const other of availableLocales(pageData.relativePath)) {
+      const sourcePath = localizedSourcePath(other.prefix, pageData.relativePath)
 
       alternates.push([
         'link',
         {
           rel: 'alternate',
-          hreflang: locale.hreflang,
+          hreflang: other.hreflang,
           href: `${siteOrigin}${publicPath(sourcePath)}`,
         },
       ])
+      if (other !== locale) head.push(['meta', { property: 'og:locale:alternate', content: other.ogLocale }])
     }
 
-    if (alternates.length > 1) head.push(...alternates)
-
-    if (alternates.length > 1 && contentPath(pageData.relativePath) === 'index.md') {
-      head.push([
-        'link',
-        { rel: 'alternate', hreflang: 'x-default', href: `${siteOrigin}/` },
-      ])
+    if (alternates.length > 1) {
+      head.push(...alternates)
+      // x-default 指向简体中文版（根目录）；只有一种语言的页面不输出 hreflang
+      const fallback = localizedSourcePath('', pageData.relativePath)
+      if (existsSync(resolve(docsRoot, fallback))) {
+        head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: `${siteOrigin}${publicPath(fallback)}` }])
+      }
     }
 
-    const home = seoLocales.find(({ prefix }) => pageData.relativePath === `${prefix}index.md`)
-    if (home) head.push(['script', { type: 'application/ld+json' }, homeJsonLd(home, canonicalUrl, description)])
+    head.push([
+      'script',
+      { type: 'application/ld+json' },
+      isHome
+        ? homeJsonLd(locale, canonicalUrl, description)
+        : pageJsonLd(locale, pageData, canonicalUrl, description, image.url),
+    ])
 
     return head
   },
@@ -359,6 +514,7 @@ export default defineConfig({
       lang: 'zh-CN',
       description: '通过 QQ、LINE 或 Discord 上的该隐 Bot，使用 McMai 提供的 maimai DX 查分、B50 与进度追踪功能，支持国服、日本服和国际服。',
       themeConfig: {
+        lastUpdated: { text: '最后更新', formatOptions: { dateStyle: 'medium' } },
         nav: [
           { text: '首页', link: '/' },
           { text: '快速开始', link: '/guide/getting-started' },
@@ -407,6 +563,7 @@ export default defineConfig({
       lang: 'en-US',
       description: 'Use Cain on QQ, LINE, or Discord to access maimai DX score tracking, B50 analysis, and progress features powered by McMai for China, Japan, and International Server players.',
       themeConfig: {
+        lastUpdated: { text: 'Last updated', formatOptions: { dateStyle: 'medium' } },
         nav: [
           { text: 'Home', link: '/en/' },
           { text: 'Getting Started', link: '/en/guide/getting-started' },
@@ -454,6 +611,7 @@ export default defineConfig({
       lang: 'ja-JP',
       description: 'QQ・LINE・Discord の Bot「Cain」を通じて、McMai が提供する maimai DX のスコア確認・B50 分析・進捗管理を利用できます。中国版・日本版・インターナショナル版に対応しています。',
       themeConfig: {
+        lastUpdated: { text: '最終更新', formatOptions: { dateStyle: 'medium' } },
         nav: [
           { text: 'ホーム', link: '/ja/' },
           { text: 'はじめに', link: '/ja/guide/getting-started' },
@@ -501,6 +659,7 @@ export default defineConfig({
       lang: 'zh-TW',
       description: '透過 QQ、LINE 或 Discord 上的該隱 Bot，使用 McMai 提供的 maimai DX 成績查詢、B50 與進度追蹤功能，支援大陸區、日本區及國際區。',
       themeConfig: {
+        lastUpdated: { text: '最後更新', formatOptions: { dateStyle: 'medium' } },
         nav: [
           { text: '首頁', link: '/zh-TW/' },
           { text: '快速開始', link: '/zh-TW/guide/getting-started' },

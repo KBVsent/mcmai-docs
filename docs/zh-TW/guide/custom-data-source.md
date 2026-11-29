@@ -1,5 +1,5 @@
 ---
-title: 自訂資料來源
+title: "自訂資料來源：上傳 maimai 成績到 McMai"
 description: 將 maimai 成績上傳至 McMai 自訂資料來源：網頁上傳步驟、規範格式 mcmai-scores 的欄位與曲目定位規則，以及 API 上傳的身分驗證、限制與錯誤碼。
 ---
 

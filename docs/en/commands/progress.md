@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Plate Progress & Level Completion Tracker"
 description: Track maimai DX level progress, version plate progress, and genre progress with McMai, and filter your score list by AP/FC, FS/FDX, rank, DX stars, and more.
 ---
 
 # Progress
+
+With McMai's progress commands you can check how many maimai DX charts at a level (such as 13+) you've cleared to a target like SSS, FC, or AP, see which songs remain for a version plate (such as circle sss or prism ap), track progress by genre, and filter your full score list by difficulty, grade, achievement, version, and more with `/scorelist`.
 
 ## Level Progress / Plate Progress
 

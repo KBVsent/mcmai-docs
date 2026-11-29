@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Account Binding, Score Updates & Server Switching"
 description: Bind your maimai DX account to McMai and update scores with a sign-in token, bookmarklet, China Server MAID, or LXNS. Also covers switching servers, usernames, privacy, and friends.
 ---
 
 # Account & Server
+
+Before checking maimai DX scores with McMai, bind your account or update your data once: Japan Server players can bind a SEGA ID or use the bookmarklet, International Server players can also use a sign-in token, and China Server players can sync through NET WeChat authorization, MAID, or LXNS. Account commands also cover auto-update on score queries, account deregistration, server switching, card selection, usernames, privacy settings, and friends.
 
 ## Bind Account
 

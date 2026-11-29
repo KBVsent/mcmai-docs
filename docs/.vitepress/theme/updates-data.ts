@@ -34,6 +34,15 @@ export interface Payload {
   changelog: ReleaseEntry[]
 }
 
+/** 更新日志的 date 为 YYYY-MM-DD，保留日期精度。 */
+export function latestReleaseDate(changelog: ReleaseEntry[]): string | undefined {
+  let latest: string | undefined
+  for (const { date } of changelog) {
+    if (date && (!latest || date > latest)) latest = date
+  }
+  return latest
+}
+
 /** 站点 locale → API 里的语言键 */
 export const LANG_KEY: Record<string, string> = {
   'zh-CN': 'zh',

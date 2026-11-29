@@ -1,5 +1,5 @@
 ---
-title: ブックマークレット更新ガイド
+title: "maimai DX NET ブックマークレット更新ガイド"
 description: McMai 日本版・インターナショナル版のブックマークレット更新手順。パソコンの Chrome、iPhone の Safari、Android の Chrome での登録と実行を図解。
 ---
 

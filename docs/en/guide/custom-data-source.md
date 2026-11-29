@@ -1,5 +1,5 @@
 ---
-title: Custom Data Source
+title: "Custom Data Source: Upload maimai Scores to McMai"
 description: Upload maimai scores to a McMai custom data source, with web upload steps, the fields and chart matching rules of the mcmai-scores standard format, and API authentication, limits, and error codes.
 ---
 

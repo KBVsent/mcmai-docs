@@ -1,5 +1,5 @@
 ---
-title: Bookmarklet Update Guide
+title: "maimai DX NET Bookmarklet Update Guide"
 description: Install and use the McMai bookmarklet for Japan and International Server scores, with illustrations for desktop Chrome, iPhone Safari, and Android Chrome.
 ---
 

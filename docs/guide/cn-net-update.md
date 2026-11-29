@@ -1,5 +1,5 @@
 ---
-title: 国服 NET 更新教程
+title: "舞萌 DX 国服 NET 更新教程（微信授权）"
 description: McMai 国服 NET 微信授权更新流程，包含 iOS、Android、Windows、macOS 代理配置、微信入口保存与常见问题。
 ---
 

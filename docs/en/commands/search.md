@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Song Search by Title, Alias, Constant & BPM"
 description: Search maimai DX songs by title, alias, ID, level constant, BPM, composer, charter, or version, or identify a song from an image with McMai.
 ---
 
 # Song Search
+
+McMai's song search finds maimai DX songs by title, alias, or ID, filters them by level constant, BPM, composer, charter, or version, or identifies the song in a result screenshot, and shows the song and chart details.
 
 ## Search by Title / Alias / ID
 

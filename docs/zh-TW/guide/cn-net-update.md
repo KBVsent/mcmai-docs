@@ -1,5 +1,5 @@
 ---
-title: 大陸區 NET 更新教學
+title: "舞萌 DX 大陸區 NET 更新教學（微信授權）"
 description: McMai 大陸區 NET 微信授權更新流程，包含 iOS、Android、Windows、macOS 代理設定、微信入口儲存與常見問題。
 ---
 

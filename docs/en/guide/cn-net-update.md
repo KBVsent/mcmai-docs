@@ -1,5 +1,5 @@
 ---
-title: China Server NET Update Guide
+title: "maimai DX China Server NET Update Guide"
 description: Update McMai China Server NET scores through WeChat authorization, with proxy settings for iOS, Android, Windows, and macOS, entry link setup, and troubleshooting.
 ---
 

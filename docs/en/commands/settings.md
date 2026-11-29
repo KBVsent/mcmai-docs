@@ -1,8 +1,11 @@
 ---
+title: "maimai DX Profile Card & Privacy Settings"
 description: View your maimai DX profile card in McMai, customize what it displays, and use privacy settings to control who can query your top scores, song records, and progress.
 ---
 
 # Personal Settings
+
+McMai's settings show your in-game maimai DX profile card (nameplate, name, rating, and other player info), let you customize what it displays, and use privacy settings to control whether others can query your top scores, song records, and progress.
 
 ## View Profile Card
 

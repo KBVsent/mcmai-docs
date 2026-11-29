@@ -1,4 +1,5 @@
 ---
+title: "用户名与好友系统：查询好友的 maimai 成绩"
 description: 了解 McMai 的用户名与好友系统：在无法 @ 他人的 QQ 平台上，通过用户名或好友槽位查询好友的 maimai 成绩，并用 pk50 进行成绩 PK。
 ---
 

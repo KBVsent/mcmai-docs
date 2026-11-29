@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
+import { useData } from 'vitepress'
+import { latestReleaseDate } from '../updates-data'
 import { useUpdates } from '../composables/useUpdates'
 
 const COPY: Record<string, Record<string, string>> = {
@@ -38,6 +40,8 @@ const BADGE_WIDTH: Record<string, string> = {
 }
 
 const { locale, data, status, fetchUpdates, pick, absolute, typeLabel, dateFmt } = useUpdates()
+const { theme } = useData()
+const lastUpdated = computed(() => latestReleaseDate(data.value?.changelog ?? []))
 const t = computed(() => COPY[locale.value])
 const badgeWidth = computed(() => BADGE_WIDTH[locale.value])
 
@@ -204,6 +208,9 @@ function cellTitle(c: Cell): string {
         </ol>
       </section>
 
+      <footer v-if="lastUpdated" class="ul-last-updated">
+        {{ theme.lastUpdated.text }}: <time :datetime="lastUpdated">{{ absolute(lastUpdated) }}</time>
+      </footer>
     </template>
   </div>
 </template>
@@ -213,6 +220,12 @@ function cellTitle(c: Cell): string {
   暗色会静默失效（空格子会亮成一片白）。选择器都带 .ul- 前缀，不会污染页面其它部分。
 -->
 <style>
+.ul-last-updated {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  text-align: end;
+}
+
 .ul-root {
   --ul-l0: #ebedf0;
   --ul-l1: #ffc6e0;

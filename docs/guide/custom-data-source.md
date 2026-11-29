@@ -1,5 +1,5 @@
 ---
-title: 自定义数据源
+title: "自定义数据源：上传 maimai 成绩到 McMai"
 description: 将 maimai 成绩上传至 McMai 自定义数据源：网页上传步骤、规范格式 mcmai-scores 的字段与曲目定位规则，以及 API 上传的鉴权、限制与错误码。
 ---
 
