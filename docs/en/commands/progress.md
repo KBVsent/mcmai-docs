@@ -130,25 +130,39 @@ Query your full score list for a specified level or constant, with multi-dimensi
 
 **Command:** `/scorelist [level or constant] [filters...] [sort] [page]`
 
-**Filters (stackable):**
+**Level / constant:** a level (e.g. `13`, `13+`) or a constant (e.g. `13.7`), or a range such as `13-14+` or `13.5-14.0`.
+
+**Filters (combine freely):**
 
 | Type | Values |
 |------|--------|
+| Difficulty | `green`, `yellow`, `red`, `purple`, `white`; several allowed (e.g. `purple white`) |
 | Combo | `ap`, `ap+` / `app`, `fc`, `fc+` / `fcp`, `cun` (near miss) |
 | Sync | `fs`, `fs+` / `fsp`, `fdx`, `fdx+` / `fdxp` |
-| Grade | `sss+`, `sss`, `ss+`, `ss`, `s+`, `s`, `a`, `aa`, `aaa`, `b`, `bb`, `bbb`, etc. |
+| Grade | `sss+`, `sss`, `ss+`, `ss`, `s+`, `s`, `aaa`, `aa`, `a`, `bbb`, `bb`, `b`, etc. |
+| Achievement | Must include `%`, e.g. `100.5%`, `100%-100.5%` (the theoretical max is `101%`) |
+| Song rating | `ra` with a number, e.g. `ra>=300`, `ra300-310` |
 | Chart type | `dx`, `sd` |
+| DX star level | `1star` – `7star` (based on DX score; `7star` = theoretical DX score) |
+| Genre | `anime`, `niconico`, `touhou`, `game`, `ongeki`, `original` |
 | New / old | `new` (new version), `old` (old version) |
-| DX star level | `1star` – `7star` (`7star` = theoretical DXScore 100%) |
 | Game version | Plate character (e.g. `双`, `鏡`, `丸`) English version alias (e.g. `buddies`, `prism`; use `deluxe` for the original でらっくす, since bare `dx` means DX charts), or China Server version name (e.g. `舞萌DX2025`, or just the year `2025`); Plus versions end with `+`, e.g. `buddies+` |
 
-**Operators (Combo / Sync / Grade only):**
+::: tip 紫, 白, and green are difficulties
+In the score list, `紫`, `白`, and `green` mean difficulties. To filter by those versions, write `murasaki` (紫), `milk` (白), or `超` (GreeN).
+:::
+
+**Operators (every filter except difficulty, chart type, genre, and new / old):**
 
 | Form | Meaning |
 |------|---------|
-| Bare (e.g. `fc`, `sss`) | Combo / Sync include higher tiers (`fc` includes FC+, AP, etc.); Grade is an exact match (`sss` means SSS only, not SSS+) |
+| Bare (e.g. `fc`, `sss`) | Combo / Sync include higher tiers (`fc` includes FC+, AP, etc.); everything else is an exact match (`sss` means SSS only, not SSS+) |
 | `=` (e.g. `=fc`) | Exact match, e.g. `=fc` shows only charts that are exactly FC (not yet FC+) |
-| `>=` (e.g. `>=s`) | This tier and above, e.g. `>=s` shows S and higher |
+| `>=` / `>` (e.g. `>=s`, `>s`) | Upward; `>=` includes the tier itself, `>` doesn't |
+| `<=` / `<` (e.g. `<=s`, `<fc`) | Downward; `<=` includes the tier itself, `<` doesn't |
+| `low-high` (e.g. `s-sss`), or both `>=s <sss` | Limits both ends |
+
+Versions compare by release order, so `>=buddies` means BUDDiES and later.
 
 If an argument isn't recognized, the bot tells you which one and suggests what you may have meant. The result image lists the conditions you queried and breaks down the matching scores by grade, combo, sync, and DX stars.
 
@@ -164,13 +178,17 @@ Sortable fields: `ra` (Rating contribution), `acc` (achievement rate), `dx` (DX 
 | `/scorelist 14 fc` | Filter FC and above |
 | `/scorelist 14 =fc` | Show only exactly FC (not FC+) |
 | `/scorelist 14 ap 2` | Filter AP and above, page 2 |
+| `/scorelist 13+ purple white =fc` | Exactly-FC MASTER and Re:MASTER charts at 13+ |
 | `/scorelist 14 dx sss` | DX charts with exactly SSS (not SSS+) |
 | `/scorelist 14 dx >=sss` | DX charts with SSS and above |
-| `/scorelist >=s` | All scores at S and above |
+| `/scorelist >=s <sss` | Scores from S up to, but not including, SSS (or `s-sss`) |
+| `/scorelist 13.5-14.0 touhou` | Touhou songs with constants 13.5–14.0 |
+| `/scorelist 14 >=100.4%` | Level 14 scores at 100.4% and above |
+| `/scorelist ra>=300` | Scores worth 300 song rating or more |
 | `/scorelist 14 sort:ra-` | Sort by Rating contribution descending |
-| `/scorelist 14 1star` | Filter DX star level 1 |
+| `/scorelist >=5star` | DX star level 5 and above |
 | `/scorelist buddies` | Filter songs from the BUDDiES version |
-| `/scorelist buddies+` | Filter songs from the BUDDiES PLUS version |
+| `/scorelist >=buddies` | Filter songs from BUDDiES and later |
 | `/scorelist deluxe` | Filter songs from the original でらっくす version |
 | `/scorelist 舞萌DX2025` | Filter songs from the China Server's 舞萌DX 2025 version |
 

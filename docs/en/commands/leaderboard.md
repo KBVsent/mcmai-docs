@@ -1,14 +1,14 @@
 ---
-description: Check maimai DX global song rankings, group song rankings, and group rating rankings, and learn how to join, leave, and manage a group leaderboard with McMai.
+description: Check maimai DX global and group song rankings, total leaderboards, and rating rankings, and learn how to join, leave, and manage a group leaderboard with McMai.
 ---
 
 # Leaderboard
 
 ## Global Song Ranking
 
-Query the global achievement rate ranking for a specific song across all players.
+Query a song's ranking across all players, by achievement rate by default or by DX score.
 
-**Command:** `/rank <song ID or name> [difficulty] [region]`
+**Command:** `/rank <song ID or name> [difficulty] [region] [dx] [page]`
 
 **Parameters:**
 
@@ -17,6 +17,8 @@ Query the global achievement rate ranking for a specific song across all players
 | Song ID or name | Numeric ID or song title/alias | — |
 | Difficulty | `green`, `yellow`, `red`, `purple`, `white` | `purple` (Master) |
 | Region | `cn`, `jp`, `intl` | All regions |
+| Order | `dx`: rank by DX score | Achievement rate |
+| Page | 10 players per page, top 100 only; put it last | 1 |
 
 **Examples:**
 
@@ -27,9 +29,15 @@ Query the global achievement rate ranking for a specific song across all players
 | `/rank 11451 purple` |
 | `/rank 11451 white jp` |
 | `/rank 11451 purple cn` |
+| `/rank 11451 dx` |
+| `/rank 11451 2` |
 
 ::: tip What the image includes
 The chart's score distribution (global or this group).
+:::
+
+::: tip Pages
+`/rank`, `/grank`, `/toprating`, and `/grating` show 10 players per page, and the image tells you the command for the next page. On platforms that support buttons, tap the button to turn pages. Your own rank and the players around you appear only on page 1. Server-wide boards (`/rank`, `/toprating`) show the top 100 only.
 :::
 
 ---
@@ -38,7 +46,7 @@ The chart's score distribution (global or this group).
 
 Query the achievement rate ranking for players in the current group.
 
-**Command:** `/grank <song ID or name> [difficulty] [region] [page]`
+**Command:** `/grank <song ID or name> [difficulty] [region] [dx] [page]`
 
 Same parameters as `/rank`. Add a page number at the end to see lower ranks. The region parameter also accepts `all`, which lists scores from third-party sources such as [LXNS](/en/commands/account#lxns) and [custom data sources](/en/guide/custom-data-source) alongside the China, Japan, and International Servers: when a player has China, Japan, or International Server scores, those take precedence; only otherwise is the third-party source used, and the source is marked on the board.
 
@@ -50,13 +58,54 @@ Same parameters as `/rank`. Add a page number at the end to see lower ranks. The
 | `/grank 潘多拉 purple` |
 | `/grank 11451 white cn` |
 | `/grank 11451 all` |
+| `/grank 11451 dx` |
 | `/grank 11451 2` |
 
-::: tip Pages
-`/grank` and `/grating` show 10 players per page, and the image tells you the command for the next page. On platforms that support buttons, tap the button to turn pages. Your own rank and the players around you appear only on page 1.
-:::
-
 <ShowcaseFigure shot="grank" />
+
+---
+
+## Total Leaderboard {#total}
+
+Write `total` in place of the song in `/rank` or `/grank` to rank players by the sum of achievement rates across all their scores; add `dx` to rank by the sum of DX scores instead. Give a difficulty to count only that difficulty; without one, all difficulties are counted.
+
+**Commands:** `/rank total [difficulty] [region] [dx] [page]`, `/grank total [difficulty] [region] [dx] [page]`
+
+- **Region**: defaults to your current account's server (song rankings default to all regions). `/grank total` also accepts `all` to include third-party sources.
+- **Page**: as with song rankings, put it last.
+
+**Examples:**
+
+| Command | Description |
+|---------|-------------|
+| `/rank total` | Server-wide total achievement ranking |
+| `/rank total dx` | Server-wide total DX score ranking |
+| `/rank total white` | Re:MASTER scores only |
+| `/grank total dx` | Group total DX score ranking |
+| `/grank total purple jp 2` | Group total MASTER achievement on the Japan Server, page 2 |
+
+---
+
+## Global Rating Ranking {#global-rating}
+
+Query the Rating ranking of all players on one server, top 100 only.
+
+**Command:** `/toprating [region] [page]`
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| region | `cn`, `jp`, `intl` (or their Chinese names) | Your current account's server |
+| page | 10 players per page | 1 |
+
+**Examples:**
+
+| Command |
+|---------|
+| `/toprating` |
+| `/toprating jp` |
+| `/toprating 2` |
+
+As with the [Group Rating Ranking](#group-rating-ranking), only records from the current version count: players who haven't updated since their server's latest major version launched are left out. If you're outside the top 100, page 1 still shows your own rank.
 
 ---
 
@@ -93,7 +142,7 @@ Each player on the board shows when they last updated their records. Players who
 
 ## Join Group Leaderboard
 
-You join the current group's leaderboard automatically when you update your data or query B50, B40, AP50, or PC50 in the group. Use this command to rejoin after leaving, or to join without running a query.
+You join the current group's leaderboard automatically when you update your data or query B50, B40, AP50, PC50, or a similar score image in the group. Use this command to rejoin after leaving, or to join without running a query.
 
 **Command:** `/gjoin`
 

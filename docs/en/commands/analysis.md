@@ -26,7 +26,7 @@ Both are difficulty numbers that sit alongside the official constant and describ
 | Fitted constant | Players' actual scores; reflects how hard the chart plays in practice | Harder to score on than charts with the same constant | Easier to score on |
 | Structure constant | The chart's content itself, unaffected by player skill or personal feel | Its main challenges are heavier than those of charts with the same constant | Its main challenges are lighter |
 
-- Both are for reference only. In-game Rating is still calculated from the official constant.
+- Both are for reference only. In-game Rating is still calculated from the official constant. To see your B50 recalculated with either set, send [`/f50` or `/s50`](/en/commands/b50#const50).
 - It's normal for the two numbers to disagree. Everyone is good at different kinds of charts, so how a chart feels to you may also differ from the numbers.
 - The structure constant condenses the nine axes. To see what exactly makes a chart hard, the nine axes are more reliable.
 - Compare these two numbers across many charts alongside your own understanding of them, and over time you'll work out what they can tell you.
