@@ -16,6 +16,8 @@ export type Callout = {
 /** 一问一答：用户发的指令与 Bot 回复的图 */
 export type Step = {
   command: string
+  /** 这一轮的「了解用法」链接；第二轮不填时沿用场景的 link */
+  link?: string
   image: { src: string; full: string; alt: string; width: number; height: number }
   callouts?: Callout[]
 }
@@ -40,6 +42,8 @@ export type Copy = {
   inputPlaceholder: string
   viewFull: string
   learnMore: string
+  /** 两轮场景里切到第二轮的按钮，只在开启减少动态效果时显示 */
+  next: string
   /** 首屏预告态的提示语 */
   cue: string
   regionsLabel: string
@@ -59,7 +63,7 @@ export type Copy = {
  * 重新出图时文件名不变，地址一律带上 manifest 里的内容摘要（?v=）：否则浏览器 / CDN 缓存的旧图
  * 会配上新的宽高，比如截取图改长后，框按新高度排版、图还是旧的短图，下半截一片空白。
  */
-export type ShotKey = 'b50' | 'pk50' | 'search' | 'grank' | 'plate' | 'scorelist'
+export type ShotKey = 'b50' | 'pk50' | 'search' | 'rise' | 'practice' | 'grank' | 'plate' | 'scorelist'
 type ShotFile = { file: string; width: number; height: number; hash: string }
 export const SHOTS = manifest as unknown as Record<ShotKey, { full: ShotFile; showcase: ShotFile; poster: ShotFile }>
 
@@ -87,6 +91,8 @@ const Y: Record<ShotKey, number[]> = {
   pk50: [61, 151, 349, 492, 540], // 总分与胜负 / B35 对比卡片 / B15 / 单曲 Rating 差 / 胜负曲数与平均达成率
   // 查歌是整张长图，靠导览逐块介绍：曲目信息 / 定数表 / 分数线 / 谱面结构 / 关联谱面 / 定数变化 / 别名 / 收藏品
   search: [100, 250, 410, 530, 628, 751, 852, 928],
+  rise: [70, 165, 275, 314, 359, 395], // 当前 Rating / Rating 趋势 / 推荐理由标签 / 谱面雷达 / 目标评级与增量 / 新版本区
+  practice: [68, 100, 132, 162, 275], // 练习维度与整体水平 / 谱型倾向雷达 / 难度范围 / 第一组组头 / 卡片底部的较预期
   grank: [90, 212, 445], // 自己那一行 / 群友各行 / 全群统计
   plate: [47, 142, 227], // 各难度进度 / 等级分组 / 封面上的评级
   scorelist: [50, 190], // 成绩分布 / 卡片区
@@ -100,29 +106,30 @@ export const PLATFORMS = ['QQ', 'Discord', 'LINE']
 
 /**
  * 本模块替代了原先首页的 6 张功能卡片。定位是「私人助理 + 和好友互动」，主推的 5 个场景：
- * B50 与好友 PK（同一场景连播两轮）/ 查歌 / 群排行 / 牌子进度 / 分数列表；
- * 「多区服」放在下方的区服、平台标签里。
+ * B50 与好友 PK / 查歌（谱面难点）/ 上分推荐与练习 / 排行榜 / 牌子进度与分数列表（除查歌、排行榜外各连播两轮）；
+ * 「多区服全功能」放在下方的区服、平台标签里。
  */
 export const COPY: Record<string, Copy> = {
   'zh-CN': {
     eyebrow: '核心功能',
     title: '下机就查，不服就 PK',
-    sub: '该隐是你随叫随到的 maimai 助理：私聊里复盘每一次推分，群里拉上好友比排名，用分数说话。',
+    sub: '该隐是你随时可用的 maimai 助理：私聊中复盘每一次推分、明确下一步的上分方向，群聊里与好友同榜比拼，用成绩说话。',
     botName: '该隐',
     online: '在线',
     demo: '演示',
     inputPlaceholder: '发送消息…',
     viewFull: '查看完整图',
     learnMore: '了解用法',
+    next: '下一条',
     cue: '向下滑动，观看演示',
     regionsLabel: '区服',
     regions: ['国服', '日本服', '国际服'],
     platformsLabel: '平台',
-    regionTitle: '多区服支持',
-    regionDesc: '同时支持国服（CN）、日本服（JP）、国际服（INTL）三区数据查询与分析。',
+    regionTitle: '多区服全功能',
+    regionDesc: '国服、日本服、国际服使用同一套指令查询，切换区服只需发送 /切换服务器。',
     scenes: [
       {
-        key: 'b50', title: 'B50 与好友 PK', desc: '晒出你的 B50，再约好友 PK 一决高下。',
+        key: 'b50', title: 'B50 与好友 PK', desc: '生成 B50 并找出相对弱项，再约好友逐首 PK。',
         command: '/b50', link: '/commands/b50',
         image: shot('b50', 'McMai 生成的 B50 成绩图'),
         callouts: marks('b50', [
@@ -132,10 +139,11 @@ export const COPY: Record<string, Copy> = {
           'B15：新版本曲目单独计入',
           '每首的单曲 Rating 柱状图',
           '评级、连击、同步、DX 星统计',
-          '能力雷达：各类谱面的实力倾向',
+          '谱型倾向：各类谱面的相对表现与短板',
         ]),
         then: {
-          command: '/pk50 #mochi', image: shot('pk50', 'McMai 生成的 PK50 对战图'),
+          command: '/pk50 #mochi', link: '/commands/b50#pk-b50',
+          image: shot('pk50', 'McMai 生成的 PK50 对战图'),
           callouts: marks('pk50', [
             '双方 Rating 对比，胜负与分差',
             '同一首歌，双方成绩并排对比',
@@ -146,14 +154,14 @@ export const COPY: Record<string, Copy> = {
         },
       },
       {
-        key: 'search', title: '查歌', desc: '歌名、别名、ID 都能查，还能按定数、BPM 找歌。',
+        key: 'search', title: '查歌', desc: '除了定数，还标出谱面的主要难点与相近谱面。',
         command: '/查歌 潘多拉', link: '/commands/search',
         image: shot('search', 'McMai 生成的查歌结果图'),
         callouts: marks('search', [
           '曲目信息：曲师、BPM、收录版本',
           '各难度的结构定数与物量',
           '谱师与各评级可得的单曲 Rating',
-          '谱面结构：各维度雷达与特征标签',
+          '谱面难点：九个维度的雷达与配置标签',
           '结构相近的关联谱面',
           '历代版本的定数变化',
           '这首歌的别名，查歌时都能用',
@@ -161,44 +169,68 @@ export const COPY: Record<string, Copy> = {
         ]),
       },
       {
-        key: 'rank', title: '群排行', desc: '这首歌在群里谁打得最好？单曲排名和群 Rating 榜一目了然。',
+        key: 'rise', title: '上分推荐与针对练习', desc: '按你的谱型推荐上分目标与每日练习谱面。',
+        command: '/上分 推荐', link: '/commands/tables#上分目标推荐',
+        image: shot('rise', 'McMai 生成的上分推荐图'),
+        callouts: marks('rise', [
+          '当前 Rating，推荐谱面每日轮换',
+          '近 30 天的 Rating 走势',
+          '推荐理由，如「同定数中负荷较低」',
+          '每张谱面的难点雷达与结构定数',
+          '目标评级与达成后的 Rating 增量',
+          '新版本同样推荐 3 个目标',
+        ]),
+        then: {
+          command: '/练习', link: '/commands/analysis#练习推荐',
+          image: shot('practice', 'McMai 生成的练习推荐图'),
+          callouts: marks('practice', [
+            '本次练习的能力与整体水平',
+            '谱型倾向雷达，橙色为相对弱项',
+            '难度范围按你的成绩自动估算',
+            '按能力分组推荐练习谱面',
+            '当前成绩与个人预期的差距',
+          ]),
+        },
+      },
+      {
+        key: 'rank', title: '排行榜', desc: '三平台、三区服的玩家同榜排名，群内另有群榜。',
         command: '/群排行 潘多拉', link: '/commands/leaderboard',
         image: shot('grank', 'McMai 生成的群排行图'),
         callouts: marks('grank', ['你的名次单独高亮', '群友的达成率、DX 分与评级', '全群成绩分布与平均达成率']),
       },
       {
-        key: 'plate', title: '牌子进度', desc: '离下一块牌子还差哪些歌，一张图列清楚。',
+        key: 'plate', title: '牌子进度与成绩筛选', desc: '离下一块牌子还差哪些曲目，全部成绩可按条件筛选。',
         command: '/进度 丸将', link: '/commands/progress',
         image: shot('plate', 'McMai 生成的丸将完成表'),
         callouts: marks('plate', ['四个难度的完成进度', '按等级列出牌子要求的全部曲目', '每首的评级标在封面上']),
-      },
-      {
-        key: 'scores', title: '分数列表', desc: '按等级、评级、FC、版本筛选全部成绩，还能按 Rating 排序。',
-        command: '/分数列表 14 fc', link: '/commands/progress',
-        image: shot('scorelist', 'McMai 生成的分数列表图'),
-        callouts: marks('scorelist', ['评级 / 连击 / 同步 / DX 星分布', '符合条件的成绩，分页列出']),
+        then: {
+          command: '/分数列表 14 fc', link: '/commands/progress#分数列表',
+          image: shot('scorelist', 'McMai 生成的分数列表图'),
+          callouts: marks('scorelist', ['评级 / 连击 / 同步 / DX 星分布', '符合条件的成绩，分页列出']),
+        },
       },
     ],
   },
   'zh-TW': {
     eyebrow: '核心功能',
     title: '下機就查，不服就 PK',
-    sub: '該隱是你隨叫隨到的 maimai 助理：私訊裡回顧每一次推分，群組裡拉上好友比排名，用分數說話。',
+    sub: '該隱是你隨時可用的 maimai 助理：私訊中回顧每一次推分、掌握下一步的上分方向，群組裡與好友同榜比拚，用成績說話。',
     botName: '該隱',
     online: '線上',
     demo: '示意',
     inputPlaceholder: '傳送訊息…',
     viewFull: '查看完整圖',
     learnMore: '了解用法',
+    next: '下一則',
     cue: '向下滑動，觀看演示',
     regionsLabel: '區服',
     regions: ['大陸區', '日本區', '國際區'],
     platformsLabel: '平台',
-    regionTitle: '多區服支援',
-    regionDesc: '同時支援大陸區（CN）、日本區（JP）、國際區（INTL）三區資料查詢與分析。',
+    regionTitle: '多區服全功能',
+    regionDesc: '大陸區、日本區、國際區使用同一套指令查詢，切換區服只需傳送 /切換伺服器。',
     scenes: [
       {
-        key: 'b50', title: 'B50 與好友 PK', desc: '曬出你的 B50，再約好友 PK 一決高下。',
+        key: 'b50', title: 'B50 與好友 PK', desc: '產生 B50 並找出相對弱項，再約好友逐首 PK。',
         command: '/b50', link: '/zh-TW/commands/b50',
         image: shot('b50', 'McMai 生成的 B50 成績圖'),
         callouts: marks('b50', [
@@ -208,10 +240,11 @@ export const COPY: Record<string, Copy> = {
           'B15：新版本曲目單獨計入',
           '每首的單曲 Rating 柱狀圖',
           '評級、連擊、同步、DX 星統計',
-          '能力雷達：各類譜面的實力傾向',
+          '譜型傾向：各類譜面的相對表現與弱項',
         ]),
         then: {
-          command: '/pk50 #mochi', image: shot('pk50', 'McMai 生成的 PK50 對戰圖'),
+          command: '/pk50 #mochi', link: '/zh-TW/commands/b50#pk-b50',
+          image: shot('pk50', 'McMai 生成的 PK50 對戰圖'),
           callouts: marks('pk50', [
             '雙方 Rating 對比，勝負與分差',
             '同一首歌，雙方成績並排對比',
@@ -222,14 +255,14 @@ export const COPY: Record<string, Copy> = {
         },
       },
       {
-        key: 'search', title: '查歌', desc: '歌名、別名、ID 都能查，還能依定數、BPM 找歌。',
+        key: 'search', title: '查歌', desc: '除了定數，還標出譜面的主要難點與相近譜面。',
         command: '/查歌 潘朵拉悖論', link: '/zh-TW/commands/search',
         image: shot('search', 'McMai 生成的查歌結果圖'),
         callouts: marks('search', [
           '曲目資訊：曲師、BPM、收錄版本',
           '各難度的結構定數與物量',
           '譜師與各評級可得的單曲 Rating',
-          '譜面結構：各維度雷達與特徵標籤',
+          '譜面難點：九個維度的雷達與配置標籤',
           '結構相近的關聯譜面',
           '歷代版本的定數變化',
           '這首歌的別名，查歌時都能用',
@@ -237,44 +270,68 @@ export const COPY: Record<string, Copy> = {
         ]),
       },
       {
-        key: 'rank', title: '群組排行', desc: '這首歌群組裡誰最強？單曲排名和群組 Rating 榜一目瞭然。',
+        key: 'rise', title: '上分推薦與針對練習', desc: '依你的譜型推薦上分目標與每日練習譜面。',
+        command: '/上分 推薦', link: '/zh-TW/commands/tables#上分目標推薦',
+        image: shot('rise', 'McMai 生成的上分推薦圖'),
+        callouts: marks('rise', [
+          '目前 Rating，推薦譜面每日輪換',
+          '近 30 天的 Rating 走勢',
+          '推薦理由，如「同定數中負荷較低」',
+          '每張譜面的難點雷達與結構定數',
+          '目標評級與達成後的 Rating 增量',
+          '新版本同樣推薦 3 個目標',
+        ]),
+        then: {
+          command: '/練習', link: '/zh-TW/commands/analysis#練習推薦',
+          image: shot('practice', 'McMai 生成的練習推薦圖'),
+          callouts: marks('practice', [
+            '本次練習的能力與整體水準',
+            '譜型傾向雷達，橘色為相對弱項',
+            '難度範圍依你的成績自動估算',
+            '依能力分組推薦練習譜面',
+            '目前成績與個人預期的差距',
+          ]),
+        },
+      },
+      {
+        key: 'rank', title: '排行榜', desc: '三平台、三區服的玩家同榜排名，群組內另有群組榜。',
         command: '/群排行 潘朵拉悖論', link: '/zh-TW/commands/leaderboard',
         image: shot('grank', 'McMai 生成的群組排行圖'),
         callouts: marks('grank', ['你的名次單獨標示', '成員的達成率、DX 分數與評級', '全群組成績分布與平均達成率']),
       },
       {
-        key: 'plate', title: '牌子進度', desc: '離下一塊牌子還差哪些歌，一張圖列清楚。',
+        key: 'plate', title: '牌子進度與成績篩選', desc: '離下一塊牌子還差哪些曲目，全部成績可依條件篩選。',
         command: '/進度 丸將', link: '/zh-TW/commands/progress',
         image: shot('plate', 'McMai 生成的丸將完成表'),
         callouts: marks('plate', ['四個難度的完成進度', '依等級列出牌子要求的全部曲目', '每首的評級標在封面上']),
-      },
-      {
-        key: 'scores', title: '分數列表', desc: '依等級、評級、FC、版本篩選全部成績，還能依 Rating 排序。',
-        command: '/分數列表 14 fc', link: '/zh-TW/commands/progress',
-        image: shot('scorelist', 'McMai 生成的分數列表圖'),
-        callouts: marks('scorelist', ['評級 / 連擊 / 同步 / DX 星分布', '符合條件的成績，分頁列出']),
+        then: {
+          command: '/分數列表 14 fc', link: '/zh-TW/commands/progress#分數列表',
+          image: shot('scorelist', 'McMai 生成的分數列表圖'),
+          callouts: marks('scorelist', ['評級 / 連擊 / 同步 / DX 星分布', '符合條件的成績，分頁列出']),
+        },
       },
     ],
   },
   'en-US': {
     eyebrow: 'Features',
     title: 'Check scores. Challenge friends.',
-    sub: 'Cain is your on-call maimai assistant: review every score push in private chat, and take on your friends in group rankings.',
+    sub: 'Cain is your on-call maimai assistant: review every score push and plan your next Rating gain in private chat, then take on your friends in group rankings.',
     botName: 'Cain',
     online: 'Online',
     demo: 'Demo',
     inputPlaceholder: 'Message…',
     viewFull: 'View full image',
     learnMore: 'Learn how',
+    next: 'Next',
     cue: 'Scroll to watch the demo',
     regionsLabel: 'Regions',
     regions: ['China', 'Japan', 'International'],
     platformsLabel: 'Platforms',
-    regionTitle: 'Multi-Region Support',
-    regionDesc: 'Scores and analysis for the China, Japan, and International Servers.',
+    regionTitle: 'Every Feature, Every Region',
+    regionDesc: 'One set of commands works across the China, Japan, and International Servers. To switch servers, just send /switchserver.',
     scenes: [
       {
-        key: 'b50', title: 'B50 & Friend PK', desc: 'Show off your B50, then PK your friends.',
+        key: 'b50', title: 'B50 & Friend PK', desc: 'Your B50 with weak spots, then a song-by-song PK.',
         command: '/b50', link: '/en/commands/b50',
         image: shot('b50', 'B50 result image generated by McMai'),
         callouts: marks('b50', [
@@ -284,10 +341,11 @@ export const COPY: Record<string, Copy> = {
           'B15: top 15 new-version songs',
           'Song Rating of every chart',
           'Rank, combo, sync, DX stats',
-          'Skill radar by chart type',
+          'Chart Affinity: relative performance and weak spots',
         ]),
         then: {
-          command: '/pk50 #mochi', image: shot('pk50', 'PK50 battle image generated by McMai'),
+          command: '/pk50 #mochi', link: '/en/commands/b50#pk-b50',
+          image: shot('pk50', 'PK50 battle image generated by McMai'),
           callouts: marks('pk50', [
             'Total Rating side by side: winner and gap',
             'Both players’ scores on each chart',
@@ -298,14 +356,14 @@ export const COPY: Record<string, Copy> = {
         },
       },
       {
-        key: 'search', title: 'Song Search', desc: 'Search by title, alias, or ID, or by level constant and BPM.',
+        key: 'search', title: 'Song Search', desc: 'Beyond the constant: what makes a chart hard.',
         command: '/search PP', link: '/en/commands/search',
         image: shot('search', 'Song search result generated by McMai'),
         callouts: marks('search', [
           'Song info: artist, BPM, version',
           'Structure constant & notes per difficulty',
           'Charter and song Rating at each rank',
-          'Chart structure: radar and feature tags',
+          'Chart difficulty: nine-axis radar and pattern tags',
           'Charts with a similar structure',
           'Level constant across versions',
           'Aliases you can search by',
@@ -313,44 +371,68 @@ export const COPY: Record<string, Copy> = {
         ]),
       },
       {
-        key: 'rank', title: 'Group Ranking', desc: 'Who plays this song best in your group? Find out here.',
+        key: 'rise', title: 'Rating Targets & Practice', desc: 'Rating targets and daily practice that fit your play.',
+        command: '/risescore picks', link: '/en/commands/tables#rating-targets',
+        image: shot('rise', 'Rating targets image generated by McMai'),
+        callouts: marks('rise', [
+          'Current Rating; picks rotate daily',
+          'Rating trend over the last 30 days',
+          'Why it was picked, e.g. lower load for its constant',
+          'Difficulty radar and structure constant for each chart',
+          'Target rank and the Rating it adds',
+          '3 more targets from the new version',
+        ]),
+        then: {
+          command: '/practice', link: '/en/commands/analysis#practice-picks',
+          image: shot('practice', 'Practice picks image generated by McMai'),
+          callouts: marks('practice', [
+            'Skills to practice and overall level',
+            'Affinity radar, weak spots in orange',
+            'Difficulty range estimated from your scores',
+            'Practice charts grouped by skill',
+            'Score vs. your expected level',
+          ]),
+        },
+      },
+      {
+        key: 'rank', title: 'Leaderboards', desc: 'One leaderboard for every platform and server.',
         command: '/grank PP', link: '/en/commands/leaderboard',
         image: shot('grank', 'Group ranking image generated by McMai'),
         callouts: marks('grank', ['Your own rank is highlighted', 'Each member’s achievement, DX score & rank', 'Group-wide rank breakdown and average']),
       },
       {
-        key: 'plate', title: 'Plate Progress', desc: 'See which songs stand between you and your next plate.',
+        key: 'plate', title: 'Plate Progress & Score Filters', desc: 'Songs left for your next plate, and filters for every score.',
         command: '/progress circle sss', link: '/en/commands/progress',
         image: shot('plate', 'Plate progress image generated by McMai'),
         callouts: marks('plate', ['Progress for each difficulty', 'Every song the plate requires, grouped by level', 'Each song’s rank shown on its jacket']),
-      },
-      {
-        key: 'scores', title: 'Score List', desc: 'Filter all your scores by level, rank, FC, or version.',
-        command: '/scorelist 14 fc', link: '/en/commands/progress',
-        image: shot('scorelist', 'Score list image generated by McMai'),
-        callouts: marks('scorelist', ['Rank / combo / sync / DX star breakdown', 'Every matching score, page by page']),
+        then: {
+          command: '/scorelist 14 fc', link: '/en/commands/progress#score-list',
+          image: shot('scorelist', 'Score list image generated by McMai'),
+          callouts: marks('scorelist', ['Rank / combo / sync / DX star breakdown', 'Every matching score, page by page']),
+        },
       },
     ],
   },
   'ja-JP': {
     eyebrow: '主な機能',
     title: 'スコアはすぐ確認、決着は PK で',
-    sub: 'Cain は、いつでも呼べる maimai アシスタント。個別チャットではスコアの振り返り、グループではフレンドとランキングで勝負。',
+    sub: 'Cain は、いつでも呼べる maimai アシスタント。個別チャットではスコアの振り返りと次に狙う譜面の確認、グループではフレンドとランキングで勝負。',
     botName: 'Cain',
     online: 'オンライン',
     demo: 'デモ',
     inputPlaceholder: 'メッセージを入力…',
     viewFull: '全体を見る',
     learnMore: '使い方を見る',
+    next: '次へ',
     cue: 'スクロールしてデモを再生',
     regionsLabel: 'サーバー',
     regions: ['中国版', '日本版', 'インターナショナル版'],
     platformsLabel: 'プラットフォーム',
-    regionTitle: 'マルチサーバー対応',
-    regionDesc: '中国版・日本版・インターナショナル版のスコア確認とプレイデータ分析に対応。',
+    regionTitle: '全サーバー・全機能対応',
+    regionDesc: '中国版・日本版・インターナショナル版を同じコマンドで照会でき、サーバーの切り替えは /鯖変更 を送るだけです。',
     scenes: [
       {
-        key: 'b50', title: 'B50 とフレンド PK', desc: 'B50 を見せたら、フレンドと PK で勝負。',
+        key: 'b50', title: 'B50 とフレンド PK', desc: 'B50 で苦手を把握し、フレンドと 1 曲ずつ PK。',
         command: '/b50', link: '/ja/commands/b50',
         image: shot('b50', 'McMai が生成した B50 成績画像'),
         callouts: marks('b50', [
@@ -360,10 +442,11 @@ export const COPY: Record<string, Copy> = {
           'B15：新曲枠の上位 15 曲',
           '曲ごとの単曲 Rating',
           '評価・コンボ・シンク・DX',
-          '譜面タイプ別の実力レーダー',
+          '譜面傾向：譜面タイプ別の相対的な実力と苦手',
         ]),
         then: {
-          command: '/pk50 #mochi', image: shot('pk50', 'McMai が生成した PK50 対戦画像'),
+          command: '/pk50 #mochi', link: '/ja/commands/b50#pk-b50',
+          image: shot('pk50', 'McMai が生成した PK50 対戦画像'),
           callouts: marks('pk50', [
             '合計 Rating の比較と勝敗',
             '同じ譜面のスコアを並べて比較',
@@ -374,14 +457,14 @@ export const COPY: Record<string, Copy> = {
         },
       },
       {
-        key: 'search', title: '楽曲検索', desc: '曲名・別名・ID で検索、定数や BPM での絞り込みも。',
+        key: 'search', title: '楽曲検索', desc: '定数だけでなく、譜面の難所と近い譜面も表示。',
         command: '/曲検索 パンドラパラドックス', link: '/ja/commands/search',
         image: shot('search', 'McMai が生成した楽曲検索の結果画像'),
         callouts: marks('search', [
           '楽曲情報：アーティスト・BPM・収録バージョン',
           '難易度ごとの構造定数とノーツ数',
           '譜面作者と評価ごとの単曲 Rating',
-          '譜面構造：レーダーと特徴タグ',
+          '譜面の難所：9 軸のレーダーと配置タグ',
           '構造が近い関連譜面',
           'バージョンごとの定数推移',
           '検索に使えるエイリアス',
@@ -389,22 +472,45 @@ export const COPY: Record<string, Copy> = {
         ]),
       },
       {
-        key: 'rank', title: 'グループランキング', desc: 'この曲、グループで一番うまいのは誰？',
+        key: 'rise', title: 'レート上げおすすめと練習', desc: '譜面傾向に合わせたレート上げ目標と練習譜面。',
+        command: '/レート上げ おすすめ', link: '/ja/commands/tables#rating-targets',
+        image: shot('rise', 'McMai が生成したレート上げおすすめ画像'),
+        callouts: marks('rise', [
+          '現在の Rating（推薦譜面は毎日入れ替わり）',
+          '直近 30 日の Rating 推移',
+          '推薦理由（例：「定数の割に負荷が低め」）',
+          '譜面ごとの難所レーダーと構造定数',
+          '目標評価と達成時の Rating 上昇量',
+          '新バージョンからも 3 譜面を推薦',
+        ]),
+        then: {
+          command: '/練習', link: '/ja/commands/analysis#練習おすすめ',
+          image: shot('practice', 'McMai が生成した練習おすすめ画像'),
+          callouts: marks('practice', [
+            '練習する能力と全体レベル',
+            '譜面傾向レーダー（苦手はオレンジ）',
+            'スコアから推定した難易度範囲',
+            '能力ごとのおすすめ練習譜面',
+            '現在のスコアと個人予測との差',
+          ]),
+        },
+      },
+      {
+        key: 'rank', title: 'ランキング', desc: 'プラットフォームもサーバーも越えて同じランキングで勝負。',
         command: '/グルラン パンドラパラドックス', link: '/ja/commands/leaderboard',
         image: shot('grank', 'McMai が生成したグループランキング画像'),
         callouts: marks('grank', ['自分の順位をハイライト表示', 'メンバーごとの達成率・DX スコア・評価', 'グループ全体の評価分布と平均達成率']),
       },
       {
-        key: 'plate', title: 'プレート進捗', desc: '次のプレートまで残りどの曲か、1 枚の画像でまとめて確認。',
+        key: 'plate', title: 'プレート進捗とスコア絞り込み', desc: '次のプレートまでの残り曲と、全スコアの絞り込み。',
         command: '/進捗 丸将', link: '/ja/commands/progress',
         image: shot('plate', 'McMai が生成したプレート進捗画像'),
         callouts: marks('plate', ['難易度ごとの達成状況', 'プレート対象曲をレベル別に一覧', '各曲の評価をジャケット上に表示']),
-      },
-      {
-        key: 'scores', title: 'スコアリスト', desc: 'レベル・評価・FC・バージョンで全スコアを絞り込み。',
-        command: '/スコアリスト 14 fc', link: '/ja/commands/progress',
-        image: shot('scorelist', 'McMai が生成したスコアリスト画像'),
-        callouts: marks('scorelist', ['評価・コンボ・シンク・DX スター分布', '条件に合うスコアをページごとに一覧']),
+        then: {
+          command: '/スコアリスト 14 fc', link: '/ja/commands/progress#スコアリスト',
+          image: shot('scorelist', 'McMai が生成したスコアリスト画像'),
+          callouts: marks('scorelist', ['評価・コンボ・シンク・DX スター分布', '条件に合うスコアをページごとに一覧']),
+        },
       },
     ],
   },

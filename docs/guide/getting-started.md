@@ -5,7 +5,7 @@ description: 几分钟上手 McMai：在 QQ、LINE 或 Discord 添加该隐 Bot�
 
 # 该隐 Bot 使用指南 {#快速开始}
 
-McMai 是提供查分、B50 分析与进度追踪等功能的 maimai DX 辅助插件，支持国服、日本服和国际服。你在 QQ、Discord 或 LINE 上互动的 Bot 名为「该隐」，通过该隐即可使用 McMai 提供的这些功能。
+McMai 是提供 maimai DX 查分与分析功能的插件，支持国服、日本服和国际服。在 QQ、Discord 或 LINE 上添加 Bot「该隐」，即可查询 B50 与单曲成绩、了解谱面难点、获取个性化上分推荐，并与好友及全平台、全区服的玩家比拼排名。
 
 ## 添加该隐 Bot {#添加-bot}
 

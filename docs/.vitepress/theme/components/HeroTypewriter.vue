@@ -12,26 +12,26 @@ type HeroCopy = {
 const COPY: Record<string, HeroCopy> = {
   'zh-CN': {
     botName: '该隐',
-    phrases: ['多区服数据查询', '成绩统计与分析', '排行榜与进度追踪', 'SNS 内即开即用'],
-    summary: '多区服数据查询、成绩统计与分析、排行榜与进度追踪、SNS 内即开即用',
-    hint: 'McMai 是提供 maimai DX 辅助功能的插件，支持国服、日本服和国际服；通过该隐 Bot 即可使用。',
+    phrases: ['谱面难点一目了然', '专属上分推荐', '全平台全区服同榜竞技', '多区服全功能查询'],
+    summary: 'maimai DX 查分、B50、谱面难点分析、个性化上分推荐与全平台全区服排行榜，支持国服、日本服和国际服',
+    hint: 'McMai 是提供 maimai DX 查分与分析功能的插件，支持国服、日本服和国际服；通过该隐 Bot 即可使用。',
   },
   'zh-TW': {
     botName: '該隱',
-    phrases: ['多區服資料查詢', '成績統計與分析', '排行榜與進度追蹤', 'SNS 內即開即用'],
-    summary: '多區服資料查詢、成績統計與分析、排行榜與進度追蹤、SNS 內即開即用',
-    hint: 'McMai 是提供 maimai DX 輔助功能的插件，支援大陸區、日本區及國際區；透過該隱 Bot 即可使用。',
+    phrases: ['譜面難點一目瞭然', '專屬上分推薦', '全平台全區服同榜競技', '多區服全功能查詢'],
+    summary: 'maimai DX 查分、B50、譜面難點分析、個人化上分推薦與全平台全區服排行榜，支援大陸區、日本區及國際區',
+    hint: 'McMai 是提供 maimai DX 查分與分析功能的插件，支援大陸區、日本區及國際區；透過該隱 Bot 即可使用。',
   },
   'en-US': {
     botName: 'Cain',
-    phrases: ['Multi-region data', 'Score analytics', 'Rankings & progress', 'Built for social chat'],
-    summary: 'Multi-region data, score analytics, rankings and progress, built for social chat',
+    phrases: ['Chart breakdowns', 'Tailored Rating picks', 'Global leaderboards', 'Full multi-region data'],
+    summary: 'maimai DX score tracking, B50, chart difficulty breakdowns, personalized Rating targets, and leaderboards across all platforms and servers for China, Japan, and International Server players',
     hint: 'McMai is the plugin behind Cain’s maimai DX features for China, Japan, and International Server players.',
   },
   'ja-JP': {
     botName: 'Cain',
-    phrases: ['マルチサーバー照会', 'スコア統計・分析', 'ランキング・進捗管理', 'SNS ですぐ使える'],
-    summary: 'マルチサーバー照会、スコア統計・分析、ランキング・進捗管理、SNS ですぐ使える',
+    phrases: ['譜面の難所がひと目で', '自分専用のレート上げ', 'サーバーを越えて競う', '全機能を全サーバーで'],
+    summary: 'maimai DX のスコア確認・B50・譜面の難所分析・レート上げおすすめ・全プラットフォーム全サーバー共通ランキング。中国版・日本版・インターナショナル版に対応',
     hint: 'McMai は、中国版・日本版・インターナショナル版に対応した maimai DX サポートプラグインです。Bot「Cain」を通じて利用できます。',
   },
 }

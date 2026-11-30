@@ -5,7 +5,7 @@ description: 幾分鐘上手 McMai：在 QQ、LINE 或 Discord 新增該隱 Bot�
 
 # 該隱 Bot 使用指南 {#快速開始}
 
-McMai 是提供成績查詢、B50 分析與進度追蹤等功能的 maimai DX 輔助插件，支援大陸區、日本區與國際區。你在 QQ、Discord 或 LINE 上互動的 Bot 名為「該隱」，透過該隱即可使用 McMai 提供的這些功能。
+McMai 是提供 maimai DX 成績查詢與分析功能的插件，支援大陸區、日本區與國際區。在 QQ、Discord 或 LINE 上新增 Bot「該隱」，即可查詢 B50 與單曲成績、了解譜面難點、取得個人化上分推薦，並與好友及全平台、全區服的玩家比拚排名。
 
 ## 新增該隱 Bot {#新增-bot}
 

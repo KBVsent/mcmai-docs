@@ -2,12 +2,12 @@
 layout: home
 title: "McMai 文档｜该隐 Bot 的 maimai 查分与 B50 指南"
 titleTemplate: false
-description: "通过 QQ、LINE 或 Discord 上的该隐 Bot，使用 McMai 提供的 maimai DX 查分、B50 与进度追踪功能，支持国服、日本服和国际服。"
+description: "通过 QQ、LINE 或 Discord 上的该隐 Bot 查询 maimai DX 成绩与 B50，看懂谱面难点，获取依据个人谱型的上分推荐，并与全平台、全区服的玩家同榜排名。支持国服、日本服、国际服。"
 
 hero:
   name: "McMai"
   text: "maimai DX 一站式服务"
-  tagline: 在 QQ、LINE 或 Discord 上，通过该隐使用 McMai 的查分、B50 与进度查询功能。
+  tagline: 在 QQ、LINE 或 Discord 上通过该隐使用 McMai：看懂每张谱面的难点，获取依据个人谱型的上分推荐，并与全平台、全区服的玩家同榜比拼。国服、日本服、国际服的数据均可查询。
   image:
     src: /images/cain-mcmai-hero.webp
     alt: Q 版该隐展示 McMai Logo

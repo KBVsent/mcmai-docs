@@ -85,6 +85,8 @@ Practicing a pattern (e.g. `/practice Jacks`) or giving a difficulty range doesn
 Chart Affinity needs enough score samples. Until then, `/practice` recommends a set of calibration charts instead. Once you've played them and updated your scores, Chart Affinity appears on your B50 when the samples are sufficient, and this command switches to practice picks. Calibration charts only add samples; they say nothing about your strengths or weaknesses.
 :::
 
+<ShowcaseFigure shot="practice" />
+
 ---
 
 ## Chart Affinity

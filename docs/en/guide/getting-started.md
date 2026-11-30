@@ -5,7 +5,7 @@ description: Start using McMai in minutes. Add Cain on QQ, LINE, or Discord, bin
 
 # Getting started with Cain Bot {#getting-started}
 
-McMai is a plugin that provides maimai DX score tracking, B50 analysis, and progress features for China, Japan, and International Server players. Cain is the bot you interact with on QQ, Discord, or LINE to use these McMai features.
+McMai is a maimai DX score tracking and analysis plugin for China, Japan, and International Server players. Add the bot Cain on QQ, Discord, or LINE to check your B50 and song scores, see what makes each chart hard, get personalized Rating targets, and compete with friends and players across every platform and server.
 
 ## Add Cain {#add-the-bot}
 

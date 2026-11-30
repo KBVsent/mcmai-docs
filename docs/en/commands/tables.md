@@ -163,3 +163,5 @@ Adding `picks` anywhere in the arguments enters this mode; all other arguments a
 - When there are enough candidates, the picks rotate daily.
 - You need a fair number of scores near your level to get picks. If you don't have enough yet, use `/risescore <level> <score>` instead, or send `/practice` for calibration charts.
 :::
+
+<ShowcaseFigure shot="rise" />

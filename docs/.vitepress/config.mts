@@ -94,8 +94,10 @@ function homeFeaturesMarkdown(locale: (typeof seoLocales)[number]) {
       const shows = (step.callouts ?? []).map(({ text }) => `- ${text}`)
       blocks.push([locale.resultLabel(step.command), '', ...shows].join('\n'))
       blocks.push(`![${step.image.alt}](${siteOrigin}${step.image.full})`)
+      // 每条指令各给一个用法链接（第二轮的 /练习 等指向别的页面或小节）；锚点前要加 .md
+      const [path, hash] = (step.link ?? scene.link).split('#')
+      blocks.push(`[${copy.learnMore}${colon}${step.command}](${siteOrigin}${path}.md${hash ? `#${hash}` : ''})`)
     }
-    blocks.push(`[${copy.learnMore}](${siteOrigin}${scene.link}.md)`)
   }
   blocks.push(
     `### ${copy.regionTitle}`,

@@ -67,10 +67,10 @@ const T = {
   thinking: 380,
   reply: 1000,
   autoplay: 8000,
+  /** 两轮的场景（B50 → PK 等）每轮停留：两轮加起来与单轮场景的时长相近 */
+  pairHold: 6000,
   /** 用户点选的场景：回复出现后停留更久，没有新的操作再继续自动播放 */
   userHold: 15000,
-  /** 两轮的场景（B50 → PK）：第一轮回复出现后，隔这么久接着发第二条指令 */
-  followUp: 2500,
   /** 长图导览（planTour）：回复出现后先停这么久，让首屏的标注读完再开始滚 */
   tourStart: 3200,
   /** 每段滚动的速度（毫秒 / 像素）与时长上下限 */
@@ -156,6 +156,16 @@ const shown = computed<Step | null>(() => {
 /** 当前这轮之后场景里还有下一轮：此时不显示切换进度条，等下一轮放完再切场景 */
 const hasFollowUp = computed(() => shownStep.value === 0 && !!(shownIndex.value !== null && copy.value.scenes[shownIndex.value].then))
 const active = computed(() => copy.value.scenes[activeIndex.value])
+/** 当前这轮之后接着演示的那一轮（「下一条」按钮上显示它的指令） */
+const followUp = computed(() => (hasFollowUp.value ? copy.value.scenes[shownIndex.value!].then! : null))
+/**
+ * 「了解用法」跟着聊天区当前这一轮走（/练习 指向练习推荐一节）；
+ * 刚点了别的场景、聊天区还是旧对话时，先指向新场景。
+ */
+const moreLink = computed(() => {
+  if (shownIndex.value !== activeIndex.value || !shown.value) return active.value.link
+  return shown.value.link ?? active.value.link
+})
 
 /** idle：还没滚到这里，聊天区留空、输入框不聚焦 */
 type Phase = 'idle' | 'input' | 'sent' | 'thinking' | 'reply'
@@ -443,10 +453,13 @@ function clearTimers() {
   autoplayTimer = undefined
 }
 
-/** 回复出现后停多久再往下走：有导览时等导览走完（用户点选的场景至少停 T.userHold），否则按常规停留 */
-function holdFor(tourLeft: number) {
+/**
+ * 回复出现后停多久再往下走：有导览时等导览走完（用户点选的场景至少停 T.userHold），
+ * 否则按常规停留，两轮场景（paired）的每一轮停 T.pairHold。
+ */
+function holdFor(tourLeft: number, paired = false) {
   const tour = tourLeft > 0 ? tourLeft + T.tourTail : 0
-  return manual ? Math.max(T.userHold, tour) : tour || T.autoplay
+  return manual ? Math.max(T.userHold, tour) : tour || (paired ? T.pairHold : T.autoplay)
 }
 
 /** 安排下一步：同一场景还有下一轮就接着发，否则切到下一个场景 */
@@ -459,12 +472,13 @@ function scheduleAutoplay() {
   }
   // 导览的计时器不随离开视口暂停，回来时只等剩下的部分
   const tourLeft = Math.max(0, tourEndAt - performance.now())
-  const hold = holdFor(tourLeft)
+  const paired = !!copy.value.scenes[activeIndex.value].then
+  const hold = holdFor(tourLeft, paired)
   if (hasFollowUp.value) {
+    // 两轮各停一样久（有导览时等导览走完），再发第二条指令
     const then = copy.value.scenes[activeIndex.value].then!
-    const wait = tourLeft > 0 ? tourLeft + T.tourTail : T.followUp
-    startBar(wait + roundMs(then.command) + holdFor(planTour(then, frameUnits.value, false).total))
-    autoplayTimer = setTimeout(() => run(activeIndex.value, 1), wait)
+    startBar(hold + roundMs(then.command) + holdFor(planTour(then, frameUnits.value, false).total, true))
+    autoplayTimer = setTimeout(() => run(activeIndex.value, 1), hold)
   } else {
     // 第二轮回复出现时，进度条已经从第一轮走到这里，接着走完即可
     if (!barOn.value) startBar(hold)
@@ -876,6 +890,16 @@ function select(index: number) {
   run(index)
 }
 
+/**
+ * 「下一条」：只在开启减少动态效果时显示。这时演示不会自动往下走，
+ * 两轮场景的第二轮（PK、练习推荐、分数列表）只能靠它看到。
+ */
+function next() {
+  const index = shownIndex.value
+  if (index === null || !hasFollowUp.value) return
+  run(index, 1)
+}
+
 /** 全图预览打开期间暂停切换场景，关掉后接着播 */
 let viewerOpen = false
 
@@ -1141,7 +1165,7 @@ const avatar = withBase('/images/cain-mcmai-avatar-128.webp')
             <span class="hcs-chat-name">{{ copy.botName }}</span>
             <span class="hcs-chat-status"><i /><span class="hcs-chat-status-text">{{ copy.online }}</span></span>
             <span class="hcs-demo-badge">{{ copy.demo }}</span>
-            <a class="hcs-more" :href="withBase(active.link)">{{ copy.learnMore }} →</a>
+            <a class="hcs-more" :href="withBase(moreLink)">{{ copy.learnMore }} →</a>
           </div>
 
           <div class="hcs-chat-body">
@@ -1235,6 +1259,11 @@ const avatar = withBase('/images/cain-mcmai-avatar-128.webp')
                 </div>
               </div>
             </Transition>
+
+            <!-- 减少动态效果时不自动播第二轮，两轮场景靠这个按钮看第二条指令 -->
+            <button v-if="reduceMotion && followUp && phase === 'reply'" type="button" class="hcs-next" @click="next">
+              {{ copy.next }} <code>{{ followUp.command }}</code> <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           <!-- 输入栏：纯展示，不可交互 -->
@@ -1949,6 +1978,43 @@ const avatar = withBase('/images/cain-mcmai-avatar-128.webp')
 
 .hcs-more:hover {
   text-decoration: underline;
+}
+
+/* 「下一条」（仅减少动态效果时出现）：浮在聊天区右下角，不占版面，聊天窗高度不变 */
+.hcs-next {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+  border: 1px solid var(--vp-c-brand-soft);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  cursor: pointer;
+}
+
+.hcs-next:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.hcs-next:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.hcs-next code {
+  padding: 0;
+  font-size: 12px;
+  color: inherit;
+  background: none;
 }
 
 .hcs-chat-body {
