@@ -514,7 +514,7 @@ export default defineConfig({
     root: {
       label: '简体中文',
       lang: 'zh-CN',
-      description: '通过 QQ、LINE 或 Discord 上的该隐 Bot，使用 McMai 提供的 maimai DX 查分、B50 与进度追踪功能，支持国服、日本服和国际服。',
+      description: 'McMai 是提供 maimai DX 查分与分析功能的插件，通过 QQ、LINE 或 Discord 上的 Bot「该隐」使用，支持国服、日本服和国际服。主要功能包括 B50 与单曲成绩查询、谱面难点分析、个性化上分推荐与练习、牌子进度，以及全平台、全区服同榜的单曲排行。本文档提供入门教程与各指令的用法说明。',
       themeConfig: {
         lastUpdated: { text: '最后更新', formatOptions: { dateStyle: 'medium' } },
         nav: [
@@ -563,7 +563,7 @@ export default defineConfig({
     en: {
       label: 'English',
       lang: 'en-US',
-      description: 'Use Cain on QQ, LINE, or Discord to access maimai DX score tracking, B50 analysis, and progress features powered by McMai for China, Japan, and International Server players.',
+      description: 'McMai is a maimai DX score tracking and analysis plugin, used through the bot Cain on QQ, LINE, or Discord, with support for the China, Japan, and International Servers. Features include B50 and song score lookup, chart difficulty breakdowns, personalized Rating targets and practice picks, plate progress, and song rankings shared across every platform and server. This documentation covers setup guides and how to use each command.',
       themeConfig: {
         lastUpdated: { text: 'Last updated', formatOptions: { dateStyle: 'medium' } },
         nav: [
@@ -611,7 +611,7 @@ export default defineConfig({
     ja: {
       label: '日本語',
       lang: 'ja-JP',
-      description: 'QQ・LINE・Discord の Bot「Cain」を通じて、McMai が提供する maimai DX のスコア確認・B50 分析・進捗管理を利用できます。中国版・日本版・インターナショナル版に対応しています。',
+      description: 'McMai は maimai DX のスコア確認・分析プラグインです。QQ・LINE・Discord の Bot「Cain」から利用でき、中国版・日本版・インターナショナル版に対応しています。B50 や楽曲ごとのスコア確認、譜面の難所の分析、自分に合ったレート上げ目標と練習譜面のおすすめ、プレート進捗、全プラットフォーム・全サーバー共通の楽曲ランキングなどの機能があります。このドキュメントでは、導入手順と各コマンドの使い方を説明しています。',
       themeConfig: {
         lastUpdated: { text: '最終更新', formatOptions: { dateStyle: 'medium' } },
         nav: [
@@ -659,7 +659,7 @@ export default defineConfig({
     'zh-TW': {
       label: '繁體中文',
       lang: 'zh-TW',
-      description: '透過 QQ、LINE 或 Discord 上的該隱 Bot，使用 McMai 提供的 maimai DX 成績查詢、B50 與進度追蹤功能，支援大陸區、日本區及國際區。',
+      description: 'McMai 是提供 maimai DX 成績查詢與分析功能的插件，透過 QQ、LINE 或 Discord 上的 Bot「該隱」使用，支援大陸區、日本區與國際區。主要功能包括 B50 與單曲成績查詢、譜面難點分析、個人化上分推薦與練習、牌子進度，以及全平台、全區服同榜的單曲排行。本文件提供入門教學與各指令的用法說明。',
       themeConfig: {
         lastUpdated: { text: '最後更新', formatOptions: { dateStyle: 'medium' } },
         nav: [
