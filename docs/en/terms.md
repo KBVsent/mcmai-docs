@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-description: The terms governing access to and use of McMai.
+description: Read McMai’s terms for using the service, including age requirements, account binding, player responsibilities, and how public profiles and rankings work.
 outline: [2, 3]
 lastUpdated: false
 ---

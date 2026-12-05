@@ -1,45 +1,64 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
+import { publicPath } from '../../site-url'
 
 type Suggestion = {
+  /** 记录在 localStorage 中的语言标识 */
   locale: string
-  href: string
+  /** VitePress locales 中的键 */
+  localeKey: string
+  /** 该语言页面路径的前缀 */
+  prefix: string
   message: string
   action: string
   dismissLabel: string
 }
 
-const SUGGESTIONS: Record<string, Suggestion> = {
-  'zh-TW': {
+const SUGGESTIONS: Suggestion[] = [
+  {
+    locale: 'zh-CN',
+    localeKey: 'root',
+    prefix: '',
+    message: '此页面提供简体中文版。',
+    action: '切换至简体中文',
+    dismissLabel: '关闭语言建议',
+  },
+  {
     locale: 'zh-TW',
-    href: '/zh-TW/',
+    localeKey: 'zh-TW',
+    prefix: 'zh-TW/',
     message: '此頁面提供繁體中文版。',
     action: '切換至繁體中文',
     dismissLabel: '關閉語言建議',
   },
-  'ja-JP': {
+  {
     locale: 'ja-JP',
-    href: '/ja/',
+    localeKey: 'ja',
+    prefix: 'ja/',
     message: '日本語版をご利用いただけます。',
     action: '日本語で表示',
     dismissLabel: '言語の案内を閉じる',
   },
-  'en-US': {
+  {
     locale: 'en-US',
-    href: '/en/',
+    localeKey: 'en',
+    prefix: 'en/',
     message: 'This page is available in English.',
     action: 'View in English',
     dismissLabel: 'Dismiss language suggestion',
   },
-}
+]
+
+const byKey = (localeKey: string) => SUGGESTIONS.find((item) => item.localeKey === localeKey)!
 
 const STORAGE_KEY = 'mcmai-language-suggestion-v2'
-const { page } = useData()
+const { page, frontmatter, localeIndex } = useData()
 const suggestion = ref<Suggestion>()
+const href = ref('')
 const visible = ref(false)
 
-function detectSuggestion() {
+function preferredLocale() {
   const language = (navigator.languages?.[0] || navigator.language || '').toLowerCase()
 
   if (
@@ -48,12 +67,32 @@ function detectSuggestion() {
     language.startsWith('zh-mo') ||
     language.startsWith('zh-hant')
   ) {
-    return SUGGESTIONS['zh-TW']
+    return byKey('zh-TW')
   }
 
-  if (language.startsWith('ja')) return SUGGESTIONS['ja-JP']
-  if (language.startsWith('zh')) return undefined
-  return SUGGESTIONS['en-US']
+  if (language.startsWith('ja')) return byKey('ja')
+  if (language.startsWith('zh')) return byKey('root')
+  return byKey('en')
+}
+
+/** 浏览器语言与当前页面语言不同，且该页面有对应语言版本时返回建议 */
+function detectSuggestion() {
+  if (page.value.isNotFound) return
+
+  const target = preferredLocale()
+  if (target.localeKey === localeIndex.value) return
+
+  // 仅当部分语言缺失时 frontmatter 才带有 availableLocaleKeys（见 config.mts 的 transformPageData）。
+  const available: string[] | undefined = frontmatter.value.availableLocaleKeys
+  if (available && !available.includes(target.localeKey)) return
+
+  return target
+}
+
+function counterpartHref(target: Suggestion) {
+  const current = byKey(localeIndex.value)
+  const relativePath = page.value.relativePath.slice(current?.prefix.length ?? 0)
+  return withBase(publicPath(target.prefix + relativePath))
 }
 
 function wasDismissed(locale: string) {
@@ -76,14 +115,14 @@ function updateVisibility() {
   visible.value = false
   suggestion.value = undefined
 
-  if (page.value.relativePath !== 'index.md') return
-
   const detected = detectSuggestion()
   if (!detected || wasDismissed(detected.locale)) return
 
+  const path = page.value.relativePath
   suggestion.value = detected
+  href.value = counterpartHref(detected)
   requestAnimationFrame(() => {
-    if (page.value.relativePath === 'index.md') visible.value = true
+    if (page.value.relativePath === path) visible.value = true
   })
 }
 
@@ -95,7 +134,7 @@ function dismiss() {
 function chooseLanguage() {
   if (!suggestion.value) return
   remember(suggestion.value.locale)
-  window.location.assign(suggestion.value.href)
+  window.location.assign(href.value)
 }
 
 onMounted(updateVisibility)
