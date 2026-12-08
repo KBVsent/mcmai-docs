@@ -13,10 +13,30 @@ These terms appear on search results, chart analysis, and practice picks:
 
 | Term | Meaning |
 |------|---------|
-| Nine axes | Nine aspects of a chart: Hand Speed, Stamina, Movement, Coordination, Slide Accuracy, Slide Reading, Touch, Rhythm Reading, and Visual Reading. Measured against the full chart library and shown as a radar |
+| Nine axes | Nine aspects of what makes a chart difficult. Measured against the full chart library and shown as a radar; see [The Nine Axes](#nine-axes) for what each one means |
 | Structure constant | A constant derived from the chart's content, shown in the center of the radar. The note distribution table on `/search` results lists it next to the fitted constant; songs without a fitted constant show only the structure constant. See [Fitted and Structure Constants](#fitted-and-structure-constants) |
 | Chart tags | Patterns that appear in the chart, such as Jacks or Trill, ordered by how much of the chart's length they take up |
 | Associated charts | Other charts with a similar structure |
+
+### The Nine Axes {#nine-axes}
+
+The nine axes describe what makes a chart difficult from nine angles, measuring how much the chart demands of each ability.
+
+| Axis | Meaning |
+|------|---------|
+| Hand Speed | Demand for fast, continuous hitting |
+| Stamina | How long the high-intensity sections last |
+| Movement | Demand for large, fast hand movements |
+| Coordination | How much the two hands handle different things at once, or one hand crosses over to hit on the other side |
+| Slide Accuracy | Demand for accuracy when tracing star slides and sweeps |
+| Slide Reading | Difficulty of reading slide paths, such as many slides |
+| Touch | Difficulty of handling TOUCH notes and switching between the buttons and the touch screen |
+| Rhythm Reading | Difficulty of timing your hits, such as syncopation |
+| Visual Reading | Difficulty of seeing the notes clearly, such as dense notes |
+
+Each value ranges from 0 to 100 and shows where the chart stands on that axis relative to other charts. For example, Hand Speed 90 means the chart demands more hand speed than about 90% of charts. Each axis is ranked on its own, so values on different axes can't be compared or added together, and none of them represents overall difficulty.
+
+To get a deeper feel for what each axis means, look up charts you know well with [`/chartanalysis`](#chart-analysis) and compare their nine axes with how those charts feel when you play them.
 
 ### Fitted and Structure Constants {#fitted-and-structure-constants}
 
@@ -63,7 +83,7 @@ Recommends practice charts based on your Chart Affinity, showing each chart's ni
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| Ability or pattern | Optional. An ability is one of the nine axes; a pattern is a chart tag shown in song search results or `/chartanalysis`. Defaults to your two relatively weaker abilities | `Hand Speed`, `Jacks` |
+| Ability or pattern | Optional. An ability is one of the [nine axes](#nine-axes); a pattern is a chart tag shown in song search results or `/chartanalysis`. Defaults to your two relatively weaker abilities | `Hand Speed`, `Jacks` |
 | Difficulty range | Optional. Levels or constants joined with `-`; a single value means one level. Estimated from your scores by default | `12-13`, `13`, `13.5-14.0` |
 
 The ability or pattern and the range can go in either order. Numbers without a decimal point are read as levels, so `12-13` means levels 12, 12+, and 13.
