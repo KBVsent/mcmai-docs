@@ -102,7 +102,7 @@ When you query your own scores and your data is more than 1 hour old, the bot up
 - No argument: view the current status. On by default.
 - Applies to data from a linked SEGA account (Japan or International Server), an International Server sign-in token, or LXNS. Data from the bookmarklet, China Server NET and MAID, and custom data sources must be updated manually the usual way.
 - Only triggered when you query yourself; querying another player does not update their data. Song searches and Today's Fortune do not trigger it.
-- On the Japan and International Servers, viewing `/recent` and `/ralog` also triggers an auto-update.
+- On the Japan and International Servers, viewing `/recent` checks for new plays first once the last update is more than 8 minutes old, and fetches the judgement details of your latest credit along with them. Viewing `/ralog` also triggers an auto-update.
 
 **Examples:**
 
@@ -254,7 +254,7 @@ Control whether others can query your game data.
 | `all` / `query` | Master switch — controls all query permissions |
 | `b50` | Best 50 and other similar queries, plus PK and Rating improvement queries |
 | `score` | Score (info), recent plays, and Rating history queries |
-| `progress` | Completion table, progress, genre progress, and score list queries |
+| `progress` | Completion table, progress, and score list queries |
 
 ::: tip
 Disabling `all` (master switch) prevents others from accessing any of your data, overriding all individual settings. Leaderboards are not affected by privacy settings.

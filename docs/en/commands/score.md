@@ -30,6 +30,7 @@ Add `#username` to query another player's data.
 - **My Scores**: when the same account has scores on multiple servers, every server is shown side by side for comparison; a difficulty with no chart on that server shows "no chart".
 - **Friends**: when you query yourself, your [friends'](/en/commands/account#friend-management) scores on the song are listed too and compared with yours on your main server difficulty by difficulty, with the achievement gap marked (▲/▼); if a friend has turned off query permission, only "private" is shown.
 - **Play count and last played time**: on the Japan and International Servers, with a SEGA account linked and [auto-update](/en/commands/account#auto-update) on, querying your own scores shows the play count and last played time for each difficulty.
+- **Play history**: your plays of this song on the current account, by difficulty, with each play's achievement, combo, and sync; plays that set a new personal best are marked. Once a difficulty has 6 recorded plays, a score trend chart is added. The history comes from [Recent Plays](#recent-plays), builds up from the first time your play records were saved, and is available on the same servers; play times are shown only when you look up yourself.
 :::
 
 ---

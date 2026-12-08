@@ -1,28 +1,55 @@
 ---
 title: "maimai DX Plate Progress & Level Completion Tracker"
-description: Track maimai DX level progress, version plate progress, and genre progress with McMai, and filter your score list by AP/FC, FS/FDX, rank, DX stars, and more.
+description: Track maimai DX chart progress and score stats over any scope of level, constant, difficulty, genre, or version with McMai, check version plate progress, and filter your score list by AP/FC, FS/FDX, rank, DX stars, and more.
 ---
 
 # Progress
 
-With McMai's progress commands you can check how many maimai DX charts at a level (such as 13+) you've cleared to a target like SSS, FC, or AP, see which songs remain for a version plate (such as circle sss or prism ap), track progress by genre, and filter your full score list by difficulty, grade, achievement, version, and more with `/scorelist`.
+With McMai's progress commands you can set any scope by level, constant, difficulty, genre, version, and more, and see how many maimai DX charts in it you've cleared to a target like SSS, FC, AP, or a specific achievement rate. You can also see which songs remain for a version plate (such as circle sss or prism ap), and filter your full score list by difficulty, grade, achievement, version, and more with `/scorelist`.
 
-## Level Progress / Plate Progress
+## Progress
 
-Query achievement progress or score stats for a specified level or version plate, with filters and paging.
+Check target progress or score stats for the charts in a scope, or check version plate progress.
 
-**Command:** `/progress <level or plate> [target] [filter] [page]`
+**Command:** `/progress [scope] [target] [filter] [page]`
 
-There are three modes: a level plus a target gives **level progress**, a level alone gives **level stats**, and a plate character plus a plate type gives **plate progress**.
+There are three uses: with a target it shows **chart progress**, without a target it shows **score stats**, and when the first argument is a version it shows **plate progress**. Sending the command with no arguments gives a short guide, and `/progress help` lists every parameter. If a parameter is wrong, the bot replies with the correct form.
 
-### Level Mode
+You can look up another player by adding `#username` (they must allow progress queries).
 
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| Level | `1`–`15`, optionally with `+` | `13+` |
-| Target | Grade name, FC / sync target, or DX star level | `SSS`, `fc`, `5star` |
-| Completed/unfinished/unplayed | Optional, filter by status | `completed`, `unfinished`, `unplayed` |
-| Page | Optional, default page 1 | `2` |
+### Scope
+
+Combine any of the conditions below. Leave them all out to cover every chart.
+
+| Type | Form | Example |
+|------|------|---------|
+| Level | `1`–`15`, optionally with `+`; ranges and operators allowed | `13+`, `13-14+`, `>=14` |
+| Constant | One decimal place; ranges and operators allowed | `13.7`, `13.5-14.0`, `>=13.5` |
+| Difficulty | `bas`, `adv`, `exp`, `mas`, `rem` (or `green` … `white`); several allowed | `mas rem` |
+| Chart type | `sd` (standard chart), `dx` (DX chart) | `dx` |
+| Genre | `anime`, `niconico`, `touhou`, `game`, `ongeki`, `original`, `utage` | `touhou` |
+| New / old | `new` (new version), `old` (old version) | `new` |
+| Version | Plate character, English version alias, or China Server version name (or just the year); ranges and operators allowed | `双`, `buddies+`, `舞萌DX2025`, `>=buddies`, `festival-buddies` |
+
+::: warning Put the version after another condition
+When the first argument is a version, the command runs as [plate progress](#plate-progress). To use a version as a scope, write it after another condition, e.g. `/progress 13 buddies sss` or `/progress sss+ >=buddies`.
+:::
+
+::: tip Words shared with versions
+`紫`, `白`, and `green` mean difficulties; for those versions write `murasaki` (紫), `milk` (白), or `超` (GreeN). `maimai` means the version; for the genre write `original`.
+:::
+
+### Target
+
+Give at most one. It means that tier or better, so `fc` also counts FC+ and AP.
+
+| Type | Values |
+|------|--------|
+| Grade | `s`, `s+`, `ss`, `ss+`, `sss`, `sss+`, etc. |
+| Combo | `fc`, `fc+`, `ap`, `ap+` |
+| Sync | `fs`, `fs+`, `fdx`, `fdx+` |
+| DX star level | `1star` – `7star` (`7star` is theoretical DXScore 100%) |
+| Achievement | Must include `%`, e.g. `100.3%` |
 
 **Grade Reference:**
 
@@ -35,45 +62,56 @@ There are three modes: a level plus a target gives **level progress**, a level a
 | `SSS` | ≥ 100.0000% |
 | `SSS+` | ≥ 100.5000% |
 
-**Sync/FC keywords:** `fc`, `fc+`, `ap`, `ap+`, `fs`, `fs+`, `fdx`, `fdx+`
+### Filters and Pages
 
-**DX star target:** `1star` – `7star` (e.g. `5star` means DX star ≥ 5; `7star` is theoretical DXScore 100%)
+| Filter | When |
+|--------|------|
+| `completed`, `unfinished`, `notstarted` | With a target |
+| `played`, `unplayed` | Without a target |
+
+Without a filter the result is a single page that shows only part of each group. Add a filter to page through the charts, with the page number last.
+
+### Chart Progress
+
+With a target, see how the charts in the scope stand against it.
 
 **Examples:**
 
-| Command |
-|---------|
-| `/progress 13+ SSS` |
-| `/progress 14 fc` |
-| `/progress 14 5star` |
-| `/progress 13+ SS completed` |
-| `/progress 14 ap unfinished 2` |
+| Command | Description |
+|---------|-------------|
+| `/progress 13+ sss` | SSS progress on 13+ charts |
+| `/progress 14 mas rem fc` | FC progress on level 14 MASTER and Re:MASTER charts |
+| `/progress 13.5-14.0 100.3%` | Progress toward 100.3% on charts with constants 13.5–14.0 |
+| `/progress touhou ap unfinished` | Touhou charts you haven't AP'd yet |
+| `/progress 13 buddies sss` | SSS progress on level 13 charts from BUDDiES |
+| `/progress sss+ >=buddies` | SSS+ progress on every chart from BUDDiES onward |
+| `/progress 14 ap unfinished 2` | Level 14 charts you haven't AP'd yet, page 2 |
 
 ::: tip What the image shows
-A completion ring and a difficulty × constant completion matrix; unfinished charts show how far they are from the target.
+- A completion ring and a completion matrix, with columns by constant when the scope sits within one level or a narrow constant range, and by level otherwise.
+- Unfinished charts show how far they are from the target; when only a few remain, they are listed at the top of the image.
+- Once every chart meets the target, the image shows how many already meet the next tier. With 30 or more charts in the scope, an honor board is added, listing the 5 highest scores and the 5 that cleared the target by the narrowest margin.
 :::
 
-### Level Stats Mode
+### Score Stats
 
-Leave out the target to see score stats for that level.
-
-**Format:** `/progress <level> [played/unplayed] [page]`
-
-The stats cover play coverage and average achievement, grade / combo / sync / DX star distributions (unplayed charts included), and the play count and average achievement for each difficulty × constant. Add `played` or `unplayed` to page through those charts.
+Without a target, the command shows score stats for the scope: play coverage and average achievement, grade / combo / sync / DX star distributions (unplayed charts included), and the play count and average achievement for each difficulty × constant. Add `played` or `unplayed` to page through those charts.
 
 **Examples:**
 
 | Command | Description |
 |---------|-------------|
 | `/progress 13+` | Score stats for 13+ |
-| `/progress 13+ played` | 13+ charts you've played |
+| `/progress 14 mas` | Score stats for level 14 MASTER charts |
+| `/progress touhou` | Score stats for the Touhou genre |
+| `/progress >=14 dx played` | DX charts at level 14 and above that you've played |
 | `/progress 13+ unplayed 2` | 13+ charts you haven't played, page 2 |
 
-### Plate Mode
+### Plate Progress {#plate-progress}
 
-Query completion progress for a version plate (e.g. `circle sss`, `prism ap`).
+Query completion progress for a version plate (e.g. `circle sss`, `prism ap`). The version must be the first argument.
 
-**Format:** `/progress <version> <plate level>`
+**Format:** `/progress <version> <plate level> [page]`
 
 | Plate Level | Requirement |
 |-------------|-------------|
@@ -84,7 +122,7 @@ Query completion progress for a version plate (e.g. `circle sss`, `prism ap`).
 
 Use English version name aliases such as `circle`, `prism`, `plus`, `buddies`, `festival`, `universe`, `splash`, and `dx`. Plate characters (such as `丸`, `鏡`) with the Chinese plate levels `极` (FC), `将` (SSS), `神` (AP), and `舞舞` (FDX) also work, e.g. `/progress 丸 将`.
 
-For the 霸者 plate, write `/progress 霸者`.
+For the 霸者 plate, write `/progress ba`.
 
 **Examples:**
 
@@ -99,31 +137,6 @@ A plate character and its plate level can be written together: `/progress 丸将
 :::
 
 <ShowcaseFigure shot="plate" />
-
----
-
-## Genre Progress
-
-Query progress or score stats by song genre.
-
-**Command:** `/genreprog <genre> [target] [filter] [page]`
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| Genre | Genre name | `anime`, `touhou`, `maimai`, `vocaloid`, `game`, `chunithm`, `utage` |
-| Target | Optional. Grade name or FC / sync target; leave it out for the genre's score stats (same as [Level Stats Mode](#level-stats-mode)) | `SSS`, `fc`, `ap` |
-| Filter | Optional. With a target: `completed`, `unfinished`, `unplayed`; without a target: `played`, `unplayed` | `completed` |
-| Page | Optional, default page 1 | `2` |
-
-**Examples:**
-
-| Command |
-|---------|
-| `/genreprog anime SSS` |
-| `/genreprog touhou SS 2` |
-| `/genreprog maimai fc completed 2` |
-| `/genreprog anime` |
-| `/genreprog utage played` |
 
 ---
 
