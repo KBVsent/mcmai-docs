@@ -18,7 +18,7 @@ Query the constant table (as an image) for a specified level.
 | Parameter | Description | Example |
 |-----------|-------------|---------|
 | Level | 1–15, optionally with `+` | `13+`, `14` |
-| Server | Region (optional) | `cn`, `jp`, `intl` |
+| Server | Region (optional) | `intl`, `jp`, `cn` |
 
 **Examples:**
 
@@ -41,7 +41,7 @@ Query the songs in a specified Dan-i (rank) course, with your scores on each. Yo
 | Parameter | Description |
 |-----------|-------------|
 | Rank name | e.g. `真初段`, `真十段`, `真皆伝` |
-| Server | Optional, `cn`, `jp`, `intl` (or `国服`, `日服`, `国际服`). View another server's courses |
+| Server | Optional, `intl`, `jp`, `cn` (or `国际服`, `日服`, `国服`). View another server's courses |
 | Version | Optional, view a past version's courses (defaults to the current version). Use a plate character (such as `鏡`, `丸`) or an English version name (such as `prism`, `circle+`); for the China Server you can also use the year (such as `2025` or `舞萌DX2025`) |
 
 Server and version can go in either order.
@@ -56,7 +56,7 @@ Server and version can go in either order.
 | `/dancourse 真十段 cn 2025` | 真十段 from the China Server's 舞萌DX 2025 |
 
 ::: tip Available versions
-- **Japan and International Servers**: SPLASH PLUS and later.
+- **International and Japan Servers**: SPLASH PLUS and later.
 - **China Server**: 舞萌DX 2023 and later. China Server courses use its actual songs, which differ from the Japan Server version of the same name.
 
 If the version you enter isn't available, the bot lists the versions that server offers.
@@ -81,7 +81,7 @@ View completion progress for a grade evaluation or plate.
 | Grade or plate | Numeric level (`13`, `14+`), optionally followed by `fc`, `fcp`, `ap`, or `app` to mark FC/AP status instead; or a version name (`circle`, `plus`, etc.) or plate character (`真`, `丸`, etc.) | `13+`, `13 ap` |
 | Plate level | Required for plate mode (`fc`, `sss`, `ap`, `fdx`, or `极`, `将`, `神`, `舞舞`); for the 霸者 plate, just write `霸者` | `sss` |
 | Filters | Optional, plate mode only. A level (`13`, `12+`; several allowed) or a difficulty (`basic`, `advanced`, `expert`, `master`, `remaster`; `remaster` only for the `maimai` and `ba` plates) | `expert` |
-| Server | Optional, view another server's table (`cn`, `jp`, `intl`). Can go anywhere in the arguments | `jp` |
+| Server | Optional, view another server's table (`intl`, `jp`, `cn`). Can go anywhere in the arguments | `jp` |
 | #username | Query another player (requires their permission) | `#Sakura` |
 
 A plate character and its plate level can be written together, e.g. `/plate 丸将`. With filters, the image shows only the matching charts, and the remaining count covers only that range.

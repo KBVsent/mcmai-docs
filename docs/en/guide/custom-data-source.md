@@ -3,7 +3,7 @@ title: "Custom Data Source: Upload maimai Scores to McMai"
 description: Upload maimai scores to a McMai custom data source, with web upload steps, the fields and chart matching rules of the mcmai-scores standard format, and API authentication, limits, and error codes.
 ---
 
-The custom data source imports scores from other sources, such as scores exported by another tool and converted to the standard format. The China, Japan, and International Servers each have one custom data source account. Like the other accounts in that region, it can be selected with `/aime` or from the account list on the binding page.
+The custom data source imports scores from other sources, such as scores exported by another tool and converted to the standard format. The International, Japan, and China Servers each have one custom data source account. Like the other accounts in that region, it can be selected with `/aime` or from the account list on the binding page.
 
 ::: info Notes
 - **Scores and an optional profile.** Profile fields such as icon, title, and tour members can be included; see [Profile fields](#profile). Nicknames and play records are not accepted, and the account name is shown as “Custom”. McMai recalculates Rating from the scores and chart constants.
@@ -49,7 +49,7 @@ The standard format is a JSON object with `format` set to `mcmai-scores`:
 | --- | --- | --- |
 | `format` | Yes | Always `mcmai-scores` |
 | `version` | Yes | The integer `1` |
-| `catalog` | Yes | `cn`, `jp`, or `intl`. Determines which region's song catalog is used to match titles, and which region's account the scores are written to |
+| `catalog` | Yes | `intl`, `jp`, or `cn`. Determines which region's song catalog is used to match titles, and which region's account the scores are written to |
 | `exported_at` | No | Export time of the scores, in ISO 8601 with a time zone, such as `2026-11-19T08:30:00Z`. Used as the scores' update time. If omitted or later than the upload time, the upload time is used |
 | `profile` | No | Account profile; see [Profile fields](#profile) |
 | `scores` | Yes | Array of scores, up to 8000 entries |

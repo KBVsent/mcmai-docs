@@ -1,11 +1,11 @@
 ---
 title: maimai 查分與成績查詢指南
-description: 使用 McMai maimai 查分器在 QQ、LINE 和 Discord 查詢大陸區、日本區及國際區成績，了解資料更新、區服切換、B50、單曲成績和進度查詢。
+description: 使用 McMai maimai 查分器在 QQ、LINE 和 Discord 查詢國際區、日本區及大陸區成績，了解資料更新、區服切換、B50、單曲成績和進度查詢。
 ---
 
 # maimai 查分與成績查詢指南
 
-McMai 是一款面向 maimai DX 玩家的免費查分器與成績查詢 Bot。你可以在 QQ、LINE 或 Discord 更新並查詢大陸區（CN）、日本區（JP）及國際區（INTL）的遊玩資料，無需開啟獨立查分網頁。
+McMai 是一款面向 maimai DX 玩家的免費查分器與成績查詢 Bot。你可以在 QQ、LINE 或 Discord 更新並查詢國際區（INTL）、日本區（JP）及大陸區（CN）的遊玩資料，無需開啟獨立查分網頁。
 
 ## 可以查詢哪些內容？
 
@@ -41,5 +41,5 @@ McMai 是一款面向 maimai DX 玩家的免費查分器與成績查詢 Bot。�
 如果尚未加入 Bot，請先閱讀[快速開始](/zh-TW/guide/getting-started)；需要查找其他功能和參數時，請開啟[指令參考](/zh-TW/commands/basic)。
 
 ::: info 隱私提示
-日本區和國際區玩家也可以選擇書籤方式更新成績，無需向 McMai 提交 SEGA ID 和密碼。
+國際區和日本區玩家也可以選擇書籤方式更新成績，無需向 McMai 提交 SEGA ID 和密碼。
 :::

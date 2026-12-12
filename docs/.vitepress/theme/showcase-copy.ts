@@ -224,10 +224,10 @@ export const COPY: Record<string, Copy> = {
     next: '下一則',
     cue: '向下滑動，觀看演示',
     regionsLabel: '區服',
-    regions: ['大陸區', '日本區', '國際區'],
+    regions: ['國際區', '日本區', '大陸區'],
     platformsLabel: '平台',
     regionTitle: '多區服全功能',
-    regionDesc: '大陸區、日本區、國際區使用同一套指令查詢，切換區服只需傳送 /切換伺服器。',
+    regionDesc: '國際區、日本區、大陸區使用同一套指令查詢，切換區服只需傳送 /切換伺服器。',
     scenes: [
       {
         key: 'b50', title: 'B50 與好友 PK', desc: '產生 B50 並找出相對弱項，再約好友逐首 PK。',
@@ -325,10 +325,10 @@ export const COPY: Record<string, Copy> = {
     next: 'Next',
     cue: 'Scroll to watch the demo',
     regionsLabel: 'Regions',
-    regions: ['China', 'Japan', 'International'],
+    regions: ['International', 'Japan', 'China'],
     platformsLabel: 'Platforms',
     regionTitle: 'Every Feature, Every Region',
-    regionDesc: 'One set of commands works across the China, Japan, and International Servers. To switch servers, just send /switchserver.',
+    regionDesc: 'One set of commands works across the International, Japan, and China Servers. To switch servers, just send /switchserver.',
     scenes: [
       {
         key: 'b50', title: 'B50 & Friend PK', desc: 'Your B50 with weak spots, then a song-by-song PK.',
@@ -426,10 +426,10 @@ export const COPY: Record<string, Copy> = {
     next: '次へ',
     cue: 'スクロールしてデモを再生',
     regionsLabel: 'サーバー',
-    regions: ['中国版', '日本版', 'インターナショナル版'],
+    regions: ['日本版', 'インターナショナル版', '中国版'],
     platformsLabel: 'プラットフォーム',
     regionTitle: '全サーバー・全機能対応',
-    regionDesc: '中国版・日本版・インターナショナル版を同じコマンドで照会でき、サーバーの切り替えは /鯖変更 を送るだけです。',
+    regionDesc: '日本版・インターナショナル版・中国版を同じコマンドで照会でき、サーバーの切り替えは /鯖変更 を送るだけです。',
     scenes: [
       {
         key: 'b50', title: 'B50 とフレンド PK', desc: 'B50 で苦手を把握し、フレンドと 1 曲ずつ PK。',

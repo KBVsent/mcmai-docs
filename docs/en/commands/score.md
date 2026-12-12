@@ -29,7 +29,7 @@ Add `#username` to query another player's data.
 ::: tip The image includes
 - **My Scores**: when the same account has scores on multiple servers, every server is shown side by side for comparison; a difficulty with no chart on that server shows "no chart".
 - **Friends**: when you query yourself, your [friends'](/en/commands/account#friend-management) scores on the song are listed too and compared with yours on your main server difficulty by difficulty, with the achievement gap marked (▲/▼); if a friend has turned off query permission, only "private" is shown.
-- **Play count and last played time**: on the Japan and International Servers, with a SEGA account linked and [auto-update](/en/commands/account#auto-update) on, querying your own scores shows the play count and last played time for each difficulty.
+- **Play count and last played time**: on the International and Japan Servers, with a SEGA account linked and [auto-update](/en/commands/account#auto-update) on, querying your own scores shows the play count and last played time for each difficulty.
 - **Play history**: your plays of this song on the current account, by difficulty, with each play's achievement, combo, and sync; plays that set a new personal best are marked. Once a difficulty has 6 recorded plays, a score trend chart is added. The history comes from [Recent Plays](#recent-plays), builds up from the first time your play records were saved, and is available on the same servers; play times are shown only when you look up yourself.
 :::
 
@@ -123,7 +123,7 @@ Query AP rate, FC rate, play rate and other statistics for a song's charts.
 | Parameter | Description | Options |
 |-----------|-------------|---------|
 | Song ID or name | Numeric ID or title/alias | — |
-| Region | Filter by region (optional) | `cn`, `jp`, `intl` |
+| Region | Filter by region (optional) | `intl`, `jp`, `cn` |
 
 **Examples:**
 
@@ -140,7 +140,7 @@ Query AP rate, FC rate, play rate and other statistics for a song's charts.
 View your play history one credit per page (all the songs from one credit). Page 1 is your latest credit.
 
 ::: info China Server requires NET updates
-Available on the Japan and International Servers. On the China Server, you need to have updated through [NET WeChat authorization](/en/guide/cn-net-update); MAID and LXNS data do not include play history. When the current account has no play records (for example, when it is the MAID account), the records of another account in the same region are shown, with the source noted.
+Available on the International and Japan Servers. On the China Server, you need to have updated through [NET WeChat authorization](/en/guide/cn-net-update); MAID and LXNS data do not include play history. When the current account has no play records (for example, when it is the MAID account), the records of another account in the same region are shown, with the source noted.
 :::
 
 **Command:** `/recent [page]`
@@ -170,7 +170,7 @@ maimai NET keeps only your latest 50 tracks. McMai saves them each time your sco
 View your Rating curve, daily gains, and a record of every Rating-up play.
 
 ::: info China Server requires NET updates
-The data comes from your [recent plays](#recent-plays), so the same server rules apply: the Japan and International Servers are supported, and the China Server requires that you have updated through [NET WeChat authorization](/en/guide/cn-net-update).
+The data comes from your [recent plays](#recent-plays), so the same server rules apply: the International and Japan Servers are supported, and the China Server requires that you have updated through [NET WeChat authorization](/en/guide/cn-net-update).
 :::
 
 **Command:** `/ralog [range] [page]`

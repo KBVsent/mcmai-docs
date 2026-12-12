@@ -5,7 +5,7 @@ description: Start using McMai in minutes. Add Cain on QQ, LINE, or Discord, bin
 
 # Getting started with Cain Bot {#getting-started}
 
-McMai is a maimai DX score tracking and analysis plugin for China, Japan, and International Server players. Add the bot Cain on QQ, Discord, or LINE to check your B50 and song scores, see what makes each chart hard, get personalized Rating targets, and compete with friends and players across every platform and server.
+McMai is a maimai DX score tracking and analysis plugin for International, Japan, and China Server players. Add the bot Cain on QQ, Discord, or LINE to check your B50 and song scores, see what makes each chart hard, get personalized Rating targets, and compete with friends and players across every platform and server.
 
 ## Add Cain {#add-the-bot}
 
@@ -31,7 +31,7 @@ You can also join an official group to **use the bot without installing anything
 
 You need to bind your account and update data before using personal data queries.
 
-**Japan / International Server Users**
+**International / Japan Server Users**
 
 1. Use `/bind` to bind your SEGA ID (International Server users can also submit a [sign-in token](/en/commands/account#intl-token))
 2. Submitting the binding page updates your scores right away; after that, use `/update` to update, and querying your own scores also [updates automatically](/en/commands/account#auto-update)
@@ -55,8 +55,8 @@ By default, the binding page also switches McMai's current region. To switch man
 
 | Command | Description |
 |---------|-------------|
-| `/switchserver jp` | Switch to Japan Server |
 | `/switchserver intl` | Switch to International Server |
+| `/switchserver jp` | Switch to Japan Server |
 | `/switchserver cn` | Switch to China Server (default) |
 
 ## Basic Usage

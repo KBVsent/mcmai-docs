@@ -1,6 +1,6 @@
 ---
-title: "maimai DX NET 書籤更新教學（日本區 / 國際區）"
-description: McMai 日本區與國際區書籤更新流程，包含電腦 Chrome、iPhone Safari、Android Chrome 的安裝與使用圖解。
+title: "maimai DX NET 書籤更新教學（國際區 / 日本區）"
+description: McMai 國際區與日本區書籤更新流程，包含電腦 Chrome、iPhone Safari、Android Chrome 的安裝與使用圖解。
 ---
 
 <script setup>
@@ -8,15 +8,15 @@ import BookmarkletGuide from '../../.vitepress/theme/components/BookmarkletGuide
 import UploaderProgressDemo from '../../.vitepress/theme/components/UploaderProgressDemo.vue'
 </script>
 
-書籤更新適用於日本區與國際區。瀏覽器登入官方 maimai NET 後，書籤使用目前登入階段讀取成績並上傳至 McMai，無需向 McMai 提交 SEGA ID 與密碼。
+書籤更新適用於國際區與日本區。瀏覽器登入官方 maimai NET 後，書籤使用目前登入階段讀取成績並上傳至 McMai，無需向 McMai 提交 SEGA ID 與密碼。
 
 ## 一、產生書籤 {#generate}
 
 1. 向 Bot 傳送 `/綁定`，開啟回傳的綁定連結。
-2. 選擇「日本區」或「國際區」，將更新方式切換為「書籤」。
+2. 選擇「國際區」或「日本區」，將更新方式切換為「書籤」。
 3. 點選「產生書籤」。手機使用者點選「複製書籤程式碼」，電腦使用者可直接使用綁定頁的拖曳按鈕。
 
-日本區與國際區共用同一書籤。完整程式碼與目前 McMai 帳號關聯，需從自己的綁定頁取得。圖解中的程式碼為佔位說明，不能用於安裝。
+國際區與日本區共用同一書籤。完整程式碼與目前 McMai 帳號關聯，需從自己的綁定頁取得。圖解中的程式碼為佔位說明，不能用於安裝。
 
 ::: warning 書籤程式碼保管
 程式碼包含向該 McMai 帳號上傳成績的憑證，不應轉傳或出現在公開截圖中。「重新產生」會立即使舊書籤失效，已安裝的瀏覽器需更新程式碼。

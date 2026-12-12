@@ -15,7 +15,7 @@ View your in-game profile card (the name plate, nickname, Rating, and other in-g
 
 | Parameter | Description |
 |-----------|-------------|
-| Region | Optional, specify region (`cn`, `jp`, `intl`) |
+| Region | Optional, specify region (`intl`, `jp`, `cn`) |
 
 ---
 

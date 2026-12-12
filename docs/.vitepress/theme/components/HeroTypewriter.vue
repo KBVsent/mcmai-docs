@@ -19,20 +19,20 @@ const COPY: Record<string, HeroCopy> = {
   'zh-TW': {
     botName: '該隱',
     phrases: ['譜面難點一目瞭然', '專屬上分推薦', '全平台全區服同榜競技', '多區服全功能查詢'],
-    summary: 'maimai DX 查分、B50、譜面難點分析、個人化上分推薦與全平台全區服排行榜，支援大陸區、日本區及國際區',
-    hint: 'McMai 是提供 maimai DX 查分與分析功能的插件，支援大陸區、日本區及國際區；透過該隱 Bot 即可使用。',
+    summary: 'maimai DX 查分、B50、譜面難點分析、個人化上分推薦與全平台全區服排行榜，支援國際區、日本區及大陸區',
+    hint: 'McMai 是提供 maimai DX 查分與分析功能的插件，支援國際區、日本區及大陸區；透過該隱 Bot 即可使用。',
   },
   'en-US': {
     botName: 'Cain',
     phrases: ['Chart breakdowns', 'Tailored Rating picks', 'Global leaderboards', 'Full multi-region data'],
-    summary: 'maimai DX score tracking, B50, chart difficulty breakdowns, personalized Rating targets, and leaderboards across all platforms and servers for China, Japan, and International Server players',
-    hint: 'McMai is the plugin behind Cain’s maimai DX features for China, Japan, and International Server players.',
+    summary: 'maimai DX score tracking, B50, chart difficulty breakdowns, personalized Rating targets, and leaderboards across all platforms and servers for International, Japan, and China Server players',
+    hint: 'McMai is the plugin behind Cain’s maimai DX features for International, Japan, and China Server players.',
   },
   'ja-JP': {
     botName: 'Cain',
     phrases: ['譜面の難所がひと目で', '自分専用のレート上げ', 'サーバーを越えて競う', '全機能を全サーバーで'],
-    summary: 'maimai DX のスコア確認・B50・譜面の難所分析・レート上げおすすめ・全プラットフォーム全サーバー共通ランキング。中国版・日本版・インターナショナル版に対応',
-    hint: 'McMai は、中国版・日本版・インターナショナル版に対応した maimai DX サポートプラグインです。Bot「Cain」を通じて利用できます。',
+    summary: 'maimai DX のスコア確認・B50・譜面の難所分析・レート上げおすすめ・全プラットフォーム全サーバー共通ランキング。日本版・インターナショナル版・中国版に対応',
+    hint: 'McMai は、日本版・インターナショナル版・中国版に対応した maimai DX サポートプラグインです。Bot「Cain」を通じて利用できます。',
   },
 }
 

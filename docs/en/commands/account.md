@@ -5,7 +5,7 @@ description: Bind your maimai DX account to McMai and update scores with a sign-
 
 # Account & Server
 
-Before checking maimai DX scores with McMai, bind your account or update your data once: Japan Server players can bind a SEGA ID or use the bookmarklet, International Server players can also use a sign-in token, and China Server players can sync through NET WeChat authorization, MAID, or LXNS. Account commands also cover auto-update on score queries, account deregistration, server switching, card selection, usernames, privacy settings, and friends.
+Before checking maimai DX scores with McMai, bind your account or update your data once: International Server players can bind a SEGA ID, use the bookmarklet, or submit a sign-in token; Japan Server players can bind a SEGA ID or use the bookmarklet; and China Server players can sync through NET WeChat authorization, MAID, or LXNS. Account commands also cover auto-update on score queries, account deregistration, server switching, card selection, usernames, privacy settings, and friends.
 
 ## Bind Account
 
@@ -47,7 +47,7 @@ Signing out of maimai DX NET on any device invalidates the token, and you will n
 
 ## Update Scores with a Bookmarklet
 
-Japan and International Server scores can be updated using the browser's logged-in NET session without submitting a SEGA ID or password to McMai.
+International and Japan Server scores can be updated using the browser's logged-in NET session without submitting a SEGA ID or password to McMai.
 
 Send `/bind`, select the region and the "Bookmarklet" method on the binding page, then generate and install the bookmarklet. Run it on a logged-in maimai NET page.
 
@@ -100,9 +100,9 @@ When you query your own scores and your data is more than 1 hour old, the bot up
 **Command:** `/autoupdate [on|off]`
 
 - No argument: view the current status. On by default.
-- Applies to data from a linked SEGA account (Japan or International Server), an International Server sign-in token, or LXNS. Data from the bookmarklet, China Server NET and MAID, and custom data sources must be updated manually the usual way.
+- Applies to data from a linked SEGA account (International or Japan Server), an International Server sign-in token, or LXNS. Data from the bookmarklet, China Server NET and MAID, and custom data sources must be updated manually the usual way.
 - Only triggered when you query yourself; querying another player does not update their data. Song searches and Today's Fortune do not trigger it.
-- On the Japan and International Servers, viewing `/recent` checks for new plays first once the last update is more than 8 minutes old, and fetches the judgement details of your latest credit along with them. Viewing `/ralog` also triggers an auto-update.
+- On the International and Japan Servers, viewing `/recent` checks for new plays first once the last update is more than 8 minutes old, and fetches the judgement details of your latest credit along with them. Viewing `/ralog` also triggers an auto-update.
 
 **Examples:**
 
@@ -155,9 +155,9 @@ Switch your current game region.
 
 | Parameter | Description |
 |-----------|-------------|
-| `cn` | China Server |
-| `jp` | Japan Server |
 | `intl` | International Server |
+| `jp` | Japan Server |
+| `cn` | China Server |
 
 **Examples:**
 

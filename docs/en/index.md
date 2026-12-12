@@ -2,12 +2,12 @@
 layout: home
 title: "McMai Docs | maimai DX Scores and B50 with Cain Bot"
 titleTemplate: false
-description: "Use Cain on QQ, LINE, or Discord to check maimai DX scores and B50, see what makes each chart hard, get Rating targets based on your Chart Affinity, and compete on leaderboards shared across all platforms and servers. Supports the China, Japan, and International Servers."
+description: "Use Cain on QQ, LINE, or Discord to check maimai DX scores and B50, see what makes each chart hard, get Rating targets based on your Chart Affinity, and compete on leaderboards shared across all platforms and servers. Supports the International, Japan, and China Servers."
 
 hero:
   name: "McMai"
   text: "All-in-One maimai DX"
-  tagline: "Use McMai through Cain on QQ, LINE, or Discord: see what makes each chart hard, get Rating targets based on your Chart Affinity, and compete with players across every platform and server. China, Japan, and International Server data are all supported."
+  tagline: "Use McMai through Cain on QQ, LINE, or Discord: see what makes each chart hard, get Rating targets based on your Chart Affinity, and compete with players across every platform and server. International, Japan, and China Server data are all supported."
   image:
     src: /images/cain-mcmai-hero.webp
     alt: Chibi Cain presenting the McMai logo

@@ -2,12 +2,12 @@
 layout: home
 title: "McMai ガイド｜Cain Bot の maimai DX スコア確認・B50"
 titleTemplate: false
-description: "QQ・LINE・Discord の Bot「Cain」で maimai DX のスコアと B50 を確認し、譜面定数だけでは分からない難所の把握、譜面傾向に合わせたレート上げ目標の確認、全プラットフォーム・全サーバー共通のランキングでの勝負ができます。中国版・日本版・インターナショナル版に対応。"
+description: "QQ・LINE・Discord の Bot「Cain」で maimai DX のスコアと B50 を確認し、譜面定数だけでは分からない難所の把握、譜面傾向に合わせたレート上げ目標の確認、全プラットフォーム・全サーバー共通のランキングでの勝負ができます。日本版・インターナショナル版・中国版に対応。"
 
 hero:
   name: "McMai"
   text: "maimai DX オールインワン"
-  tagline: QQ・LINE・Discord の Cain から McMai を利用できます。譜面ごとの難所を把握し、譜面傾向に合わせたレート上げ目標を受け取り、全プラットフォーム・全サーバーのプレイヤーと同じランキングで競えます。中国版・日本版・インターナショナル版のデータに対応しています。
+  tagline: QQ・LINE・Discord の Cain から McMai を利用できます。譜面ごとの難所を把握し、譜面傾向に合わせたレート上げ目標を受け取り、全プラットフォーム・全サーバーのプレイヤーと同じランキングで競えます。日本版・インターナショナル版・中国版のデータに対応しています。
   image:
     src: /images/cain-mcmai-hero.webp
     alt: McMai のロゴを掲げる Cain のデフォルメイラスト

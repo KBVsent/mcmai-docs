@@ -19,7 +19,7 @@ Query a song's ranking across all players, by achievement rate by default or by 
 |-----------|-------------|---------|
 | Song ID or name | Numeric ID or song title/alias | — |
 | Difficulty | `green`, `yellow`, `red`, `purple`, `white` | `purple` (Master) |
-| Region | `cn`, `jp`, `intl` | All regions |
+| Region | `intl`, `jp`, `cn` | All regions |
 | Order | `dx`: rank by DX score | Achievement rate |
 | Page | 10 players per page, top 100 only; put it last | 1 |
 
@@ -51,7 +51,7 @@ Query the achievement rate ranking for players in the current group.
 
 **Command:** `/grank <song ID or name> [difficulty] [region] [dx] [page]`
 
-Same parameters as `/rank`. Add a page number at the end to see lower ranks. The region parameter also accepts `all`, which lists scores from third-party sources such as [LXNS](/en/commands/account#lxns) and [custom data sources](/en/guide/custom-data-source) alongside the China, Japan, and International Servers: when a player has China, Japan, or International Server scores, those take precedence; only otherwise is the third-party source used, and the source is marked on the board.
+Same parameters as `/rank`. Add a page number at the end to see lower ranks. The region parameter also accepts `all`, which lists scores from third-party sources such as [LXNS](/en/commands/account#lxns) and [custom data sources](/en/guide/custom-data-source) alongside the International, Japan, and China Servers: when a player has International, Japan, or China Server scores, those take precedence; only otherwise is the third-party source used, and the source is marked on the board.
 
 **Examples:**
 
@@ -97,7 +97,7 @@ Query the Rating ranking of all players on one server, top 100 only.
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| region | `cn`, `jp`, `intl` (or their Chinese names) | Your current account's server |
+| region | `intl`, `jp`, `cn` (or their Chinese names) | Your current account's server |
 | page | 10 players per page | 1 |
 
 **Examples:**
@@ -120,7 +120,7 @@ Query the Rating ranking of players in the current group.
 
 | Parameter | Description | Options |
 |-----------|-------------|---------|
-| region | Filter by region (optional); `all` also counts scores from third-party sources, with the same rules as [Group Song Ranking](#group-song-ranking) | `cn`, `jp`, `intl` (or their Chinese names), `all` |
+| region | Filter by region (optional); `all` also counts scores from third-party sources, with the same rules as [Group Song Ranking](#group-song-ranking) | `intl`, `jp`, `cn` (or their Chinese names), `all` |
 | page | 10 players per page (optional) | `2` |
 
 **Examples:**
